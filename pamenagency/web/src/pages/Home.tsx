@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { organizationJsonLd, useSeo } from '@/lib/seo'
 import { useParallax, useRevealRoot } from '@/lib/motion'
@@ -33,40 +32,6 @@ const DESTACADOS = ['automatizacion-de-procesos', 'procesamiento-de-documentos',
 const PREGUNTAS = faqs.slice(0, 4)
 
 const MARQUESINA = ['Citas', 'WhatsApp', 'Facturas', 'Presupuestos', 'Recordatorios', 'Documentos']
-
-/** Las mismas tareas de la marquesina, con qué son y a quién ayudan (breve, a petición de Pablo). */
-const TAREAS = [
-  {
-    nombre: 'Citas',
-    consta: 'Tus clientes reservan, cambian o cancelan su cita sin llamarte, y la agenda se ordena sola.',
-    para: 'clínicas, centros de estética, peluquerías, fisios y cualquier negocio que trabaje con cita.',
-  },
-  {
-    nombre: 'WhatsApp',
-    consta: 'Respuestas automáticas a las preguntas de siempre (horario, precios, dónde estáis), también fuera de hora.',
-    para: 'negocios que reciben muchos mensajes y no pueden estar pendientes del móvil.',
-  },
-  {
-    nombre: 'Facturas',
-    consta: 'La IA lee las facturas que te llegan, comprueba que cuadran y las deja listas para tu gestoría.',
-    para: 'autónomos, comercios y asesorías que pasan facturas a mano.',
-  },
-  {
-    nombre: 'Presupuestos',
-    consta: 'Cuentas el trabajo con texto, voz o fotos y sale el presupuesto con tus propios precios.',
-    para: 'reformas, instalaciones y talleres que pierden tardes haciendo presupuestos.',
-  },
-  {
-    nombre: 'Recordatorios',
-    consta: 'Avisos automáticos antes de cada cita y seguimiento a los clientes que hace tiempo que no vuelven.',
-    para: 'negocios con citas que sufren ausencias y huecos vacíos.',
-  },
-  {
-    nombre: 'Documentos',
-    consta: 'Contratos, albaranes y archivos ordenados, y preguntas a tus documentos que se responden al momento.',
-    para: 'asesorías, oficinas y despachos que pierden tiempo buscando papeles.',
-  },
-]
 
 const PASOS = [
   {
@@ -215,31 +180,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-
-      {/* ---------------- Las tareas de la marquesina, explicadas ---------------- */}
-      <section className="pp-section pp-tinta pp-tareas" aria-labelledby="pp-tareas">
-        <div className="pp-wrap">
-          <div className="pp-centrado pm-reveal">
-            <Antetitulo centro>Tareas</Antetitulo>
-            <h2 id="pp-tareas">
-              Lo que <em>automatizamos</em>.
-            </h2>
-            <p className="pp-lead pp-lead--centro">Qué es cada una y a quién le viene bien.</p>
-          </div>
-          <ul className="pp-tareas__lista">
-            {TAREAS.map((t, i) => (
-              <li key={t.nombre} className="pp-tarea pm-reveal" style={{ '--reveal-delay': `${(i % 3) * 80}ms` } as CSSProperties}>
-                <span className="pp-tarea__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{t.nombre}</h3>
-                <p>{t.consta}</p>
-                <p className="pp-tarea__para">
-                  <span>Para</span> {t.para}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       {/* Black Friday 2026 (se quita sola tras el cierre). */}
       {bfActivo() && (
