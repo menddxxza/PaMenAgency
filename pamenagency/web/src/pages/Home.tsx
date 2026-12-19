@@ -129,7 +129,10 @@ export default function Home() {
     <div className="pp" ref={rootRef}>
       {/* ---------------- Portada ---------------- */}
       <section className="pp-hero" aria-labelledby="pp-titulo">
-        <img className="pp-hero__fondo" src="/pami/fondo-burdeos.webp" alt="" width={1080} height={1920} />
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/pami/hero-terciopelo-movil.webp" />
+          <img className="pp-hero__fondo" src="/pami/hero-terciopelo.webp" alt="" width={2880} height={1646} />
+        </picture>
         <div className="pp-wrap pp-hero__texto">
           <Antetitulo centro>
             <span className="pp-rise">PaMenAgency · Jerez de la Frontera</span>
