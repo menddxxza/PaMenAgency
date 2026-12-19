@@ -14,7 +14,8 @@ export const site = {
   lang: 'es',
   email: 'soporte.atiende@gmail.com',
   phone: '+34 600 366 395' as string | null,
-  whatsapp: null as string | null,
+  /** Número de WhatsApp en formato internacional sin espacios ni «+» (wa.me). */
+  whatsapp: '34600366395' as string | null,
   /**
    * Titular del sitio. La LSSI (art. 10) y el RGPD (art. 13) exigen
    * publicar nombre, NIF y domicilio de quien presta el servicio; el
@@ -30,6 +31,14 @@ export const site = {
     { name: 'TikTok', url: 'https://www.tiktok.com/@pamenagency' as string | null },
   ],
 } as const
+
+/** Mensaje con el que se abre WhatsApp si el visitante no elige otro. */
+export const MENSAJE_WHATSAPP = 'Hola, Pablo. Vengo de la web de PaMenAgency y me gustaría saber qué podéis automatizar en mi negocio.'
+
+/** Enlace wa.me con el mensaje ya escrito. */
+export function enlaceWhatsApp(mensaje: string = MENSAJE_WHATSAPP): string {
+  return `https://wa.me/${site.whatsapp ?? '34600366395'}?text=${encodeURIComponent(mensaje)}`
+}
 
 export type Tab = {
   label: string

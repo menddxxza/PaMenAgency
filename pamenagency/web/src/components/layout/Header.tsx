@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { site, tabs } from '@/content/site'
+import { enlaceWhatsApp, site, tabs } from '@/content/site'
 import { Logo } from './Logo'
 import { bfActivo, blackFriday } from '@/content/blackfriday'
 
@@ -94,7 +94,7 @@ export function Header() {
               <span className="pt-header__herr-corto">Entrar</span>
             </Link>
             <Link className="pt-header__cta" to="/contacto" tabIndex={open ? -1 : undefined}>
-              Hablemos
+              Diagnóstico gratis
             </Link>
             <button
               ref={burgerRef}
@@ -141,6 +141,17 @@ export function Header() {
               ))}
             </ol>
           </nav>
+
+          {/* Las dos llamadas principales también dentro del menú (en el móvil la
+              cabecera no tiene sitio para el botón de diagnóstico). */}
+          <div className="pt-menu__llamadas">
+            <Link className="pt-menu__diag" to="/contacto">
+              Pedir diagnóstico gratis <span aria-hidden="true">→</span>
+            </Link>
+            <a className="pt-menu__wa" href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer">
+              Hablar por WhatsApp
+            </a>
+          </div>
 
           {/* Salida a mano del pulgar: en el móvil el botón de arriba queda lejos */}
           <button type="button" className="pt-menu__cerrar" onClick={cerrar}>

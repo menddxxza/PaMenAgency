@@ -1,0 +1,645 @@
+/* ------------------------------------------------------------------
+   Portada con Pami (diciembre de 2026), según la maqueta de diseño.
+   Negro cálido, seda burdeos, oro champán y crema. Titulares en
+   Playfair Display con la palabra clave en cursiva dorada; texto en
+   Manrope. Todo va colgado de .pp para no tocar el resto de pestañas.
+   ------------------------------------------------------------------ */
+
+.pp {
+  --pp-ink: #0d0906;
+  --pp-ink-2: #17100b;
+  --pp-burdeos: #4a0d1a;
+  --pp-burdeos-hondo: #2a0710;
+  --pp-oro: #c9a45c;
+  --pp-oro-claro: #e8cd8f;
+  --pp-crema: #f3ead9;
+  --pp-suave: rgba(243, 234, 217, 0.74);
+  --pp-linea: rgba(201, 164, 92, 0.28);
+  --pp-serif: 'Playfair Display', Georgia, serif;
+  --pp-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  background: var(--pp-ink);
+  color: var(--pp-crema);
+  font-family: var(--pp-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+.pp section { scroll-margin-top: calc(var(--header-h) + 8px); }
+
+.pp-wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.pp-wrap--estrecho { width: min(820px, 100% - 48px); }
+
+.pp h1,
+.pp h2,
+.pp h3 {
+  font-family: var(--pp-serif);
+  font-weight: 500;
+  line-height: 1.06;
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.01em;
+}
+
+.pp h2 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); text-wrap: balance; }
+
+.pp h1 em,
+.pp h2 em,
+.pp h3 em { font-style: italic; color: var(--pp-oro-claro); }
+
+.pp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  font-family: var(--pp-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--pp-oro);
+}
+
+.pp-eyebrow::before { content: ''; width: 44px; height: 1px; background: currentColor; flex: none; }
+.pp-eyebrow--centro { justify-content: center; }
+.pp-eyebrow--centro::after { content: ''; width: 44px; height: 1px; background: currentColor; flex: none; }
+
+.pp-lead { color: var(--pp-suave); max-width: 560px; margin: 22px 0 0; font-size: 1.08rem; }
+.pp-lead--centro { margin-inline: auto; text-align: center; }
+.pp-centrado { text-align: center; }
+
+/* ----------------------------- Botones ----------------------------- */
+
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--pp-sans);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition: transform 0.35s var(--pp-ease), background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+.pp-btn:hover { transform: translateY(-2px); }
+.pp-btn--oro {
+  color: var(--pp-ink);
+  background: linear-gradient(135deg, var(--pp-oro-claro), var(--pp-oro));
+  box-shadow: 0 16px 36px -18px rgba(201, 164, 92, 0.8);
+}
+.pp-btn--oro:hover { background: linear-gradient(135deg, #f2dcab, var(--pp-oro-claro)); }
+.pp-btn--linea {
+  color: var(--pp-crema);
+  background: rgba(13, 9, 6, 0.28);
+  border: 1px solid rgba(243, 234, 217, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.pp-btn--linea:hover { border-color: var(--pp-oro-claro); color: var(--pp-oro-claro); }
+.pp-btn--tinta { color: var(--pp-crema); background: var(--pp-ink); border: 1px solid var(--pp-ink); }
+
+.pp-flecha { display: inline-block; transition: transform 0.35s var(--pp-ease); }
+.pp-btn:hover .pp-flecha,
+.pp-enlace:hover .pp-flecha { transform: translateX(4px); }
+
+.pp-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--pp-oro-claro);
+  border-bottom: 1px solid var(--pp-linea);
+  transition: color 0.3s, border-color 0.3s;
+}
+.pp-enlace:hover { color: #f2dcab; border-color: var(--pp-oro); }
+.pp-enlace--burdeos { color: var(--pp-burdeos); border-color: rgba(74, 13, 26, 0.3); }
+.pp-enlace--burdeos:hover { color: #6e1426; border-color: var(--pp-burdeos); }
+
+/* ------------------------------ Portada ------------------------------ */
+
+.pp-hero {
+  position: relative;
+  overflow: clip;
+  background: var(--pp-burdeos-hondo);
+  /* La cabecera fija queda encima de la portada, como en la maqueta. */
+  margin-top: calc(-1 * var(--header-h));
+}
+
+.pp-hero__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.pp-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(201, 164, 92, 0.16), transparent 60%),
+    linear-gradient(to bottom, rgba(13, 9, 6, 0.55), transparent 26%, transparent 62%, rgba(13, 9, 6, 0.75) 100%);
+}
+
+.pp-hero__texto {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: calc(var(--header-h) + 64px);
+}
+
+.pp-hero h1 {
+  font-size: clamp(2.7rem, 7vw, 5.6rem);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  max-width: 15ch;
+  margin-inline: auto;
+}
+
+.pp-hero__sub {
+  max-width: 620px;
+  margin: 22px auto 0;
+  color: var(--pp-suave);
+  font-size: clamp(1.02rem, 2vw, 1.2rem);
+}
+
+.pp-hero__botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+.pp-hero__nota { margin: 16px 0 0; font-size: 0.85rem; color: rgba(243, 234, 217, 0.6); letter-spacing: 0.04em; }
+
+.pp-hero__escena {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  height: clamp(300px, 44vh, 480px);
+  overflow: clip;
+}
+
+.pp-hero__escena img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 50% 64%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 88%, transparent);
+  will-change: transform;
+}
+
+.pp-rise { display: inline-block; opacity: 0; transform: translateY(34px); animation: pp-rise 1.1s var(--pp-ease) forwards; }
+.pp-hero h1.pp-rise,
+.pp-hero__sub.pp-rise,
+.pp-hero__botones.pp-rise,
+.pp-hero__nota.pp-rise { display: block; }
+.pp-hero__botones.pp-rise { display: flex; }
+.pp-d1 { animation-delay: 0.12s; }
+.pp-d2 { animation-delay: 0.26s; }
+.pp-d3 { animation-delay: 0.4s; }
+.pp-d4 { animation-delay: 0.55s; }
+
+@keyframes pp-rise { to { opacity: 1; transform: none; } }
+
+/* ----------------------------- Marquesina ----------------------------- */
+
+.pp-marquesina {
+  background: var(--pp-ink);
+  border-block: 1px solid var(--pp-linea);
+  overflow: clip;
+  padding: 20px 0;
+}
+
+.pp-marquesina__pista { display: flex; width: max-content; animation: pp-marquesina 30s linear infinite; }
+.pp-marquesina__set { display: flex; align-items: center; }
+.pp-marquesina__item { display: inline-flex; align-items: center; gap: 44px; padding-right: 44px; }
+.pp-marquesina__item > span { font-family: var(--pp-serif); font-size: 1.55rem; white-space: nowrap; color: var(--pp-crema); }
+.pp-marquesina__item > span.pp-it { font-style: italic; color: var(--pp-oro-claro); }
+.pp-marquesina__item i { width: 7px; height: 7px; flex: none; background: var(--pp-oro); transform: rotate(45deg); }
+
+@keyframes pp-marquesina { to { transform: translateX(-50%); } }
+
+/* ------------------------------ Secciones ------------------------------ */
+
+.pp-section { position: relative; padding: clamp(84px, 11vw, 148px) 0; overflow: clip; }
+.pp-tinta { background: var(--pp-ink); }
+
+.pp-crema { background: var(--pp-crema); color: var(--pp-ink); }
+.pp-crema h2 em { color: var(--pp-burdeos); }
+.pp-crema .pp-eyebrow { color: #8a6a28; }
+.pp-crema .pp-lead { color: rgba(23, 16, 11, 0.72); }
+
+.pp-dos {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+/* Pami: la imagen se funde con el fondo de la sección por los cuatro bordes. */
+.pp-pami { position: relative; margin: 0; overflow: clip; height: clamp(440px, 52vw, 620px); }
+.pp-pami img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  /* Máscara en los cuatro bordes: se funde con cualquier fondo, también
+     con la seda de Precios, sin que se note el rectángulo de la foto. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+/* ------------------------------- Ofertas ------------------------------- */
+
+.pp-ofertas { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: clamp(48px, 6vw, 76px); }
+
+.pp-oferta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+  padding: clamp(34px, 4vw, 52px);
+  border-radius: 26px;
+  overflow: clip;
+  color: var(--pp-crema);
+  transition: transform 0.5s var(--pp-ease), box-shadow 0.5s var(--pp-ease), opacity 0.8s var(--pp-ease);
+}
+.pp-oferta:hover { transform: translateY(-8px); box-shadow: 0 34px 70px -28px rgba(42, 7, 16, 0.55); }
+.pp-oferta--tinta { background: radial-gradient(ellipse 120% 90% at 85% 0%, rgba(201, 164, 92, 0.22), transparent 55%), var(--pp-ink-2); }
+.pp-oferta--burdeos {
+  background:
+    radial-gradient(ellipse 120% 90% at 15% 0%, rgba(232, 205, 143, 0.2), transparent 55%),
+    linear-gradient(160deg, #5c1120, var(--pp-burdeos-hondo));
+}
+
+.pp-oferta__num {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-family: var(--pp-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--pp-oro-claro);
+}
+.pp-oferta__num::after { content: ''; flex: 1; height: 1px; background: var(--pp-linea); }
+.pp-oferta h3 { margin-top: 30px; font-size: clamp(1.9rem, 3.2vw, 2.6rem); text-wrap: balance; }
+.pp-oferta > p:not(.pp-oferta__num) { margin: 18px 0 0; max-width: 46ch; color: var(--pp-suave); }
+
+.pp-oferta ul,
+.pp-tarifa ul { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 13px; }
+.pp-oferta li,
+.pp-tarifa li { display: flex; gap: 12px; align-items: baseline; font-weight: 600; font-size: 0.98rem; color: rgba(243, 234, 217, 0.9); }
+.pp-oferta li::before,
+.pp-tarifa li::before { content: '✓'; color: var(--pp-oro-claro); font-weight: 800; }
+
+.pp-oferta__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 40px;
+}
+.pp-oferta__etiqueta { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pp-oro); }
+.pp-oferta__etiqueta--enlace { min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid transparent; }
+.pp-oferta__etiqueta--enlace:hover { color: var(--pp-oro-claro); border-color: var(--pp-linea); }
+.pp-oferta__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 4px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--pp-crema);
+}
+.pp-disco {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pp-linea);
+  border-radius: 50%;
+  transition: background 0.35s, color 0.35s, transform 0.35s var(--pp-ease);
+}
+.pp-oferta__enlace:hover .pp-disco { background: var(--pp-oro); color: var(--pp-ink); transform: rotate(-38deg); }
+
+/* ------------------------------ Servicios ------------------------------ */
+
+.pp-servicios {
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 10%, rgba(74, 13, 26, 0.6), transparent 70%),
+    var(--pp-ink);
+}
+.pp-panel { margin-top: clamp(36px, 5vw, 56px); }
+.pp-servicios .pt-flowing .flowing-menu__label-text,
+.pp-servicios .pt-flowing .flowing-menu__part-text { font-family: var(--pp-serif); }
+.pp-secundario {
+  margin: 30px auto 0;
+  max-width: 640px;
+  text-align: center;
+  color: var(--pp-suave);
+  font-size: 0.98rem;
+}
+.pp-secundario .pp-enlace { margin-left: 6px; }
+
+/* ------------------------------- Proceso ------------------------------- */
+
+.pp-proceso { background: radial-gradient(ellipse 70% 60% at 88% 8%, rgba(74, 13, 26, 0.75), transparent 65%), var(--pp-ink); }
+.pp-dos--proceso { grid-template-columns: 0.92fr 1.08fr; }
+.pp-dos--proceso .pp-pami { height: clamp(480px, 56vw, 680px); }
+
+.pp-pasos { list-style: none; margin: 44px 0 0; padding: 0; }
+.pp-paso {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 22px;
+  padding: 26px 6px;
+  border-top: 1px solid var(--pp-linea);
+}
+.pp-paso:last-child { border-bottom: 1px solid var(--pp-linea); }
+.pp-paso__num { font-family: var(--pp-serif); font-style: italic; font-size: 1.7rem; line-height: 1.15; color: var(--pp-oro); }
+.pp-paso h3 { font-size: 1.5rem; }
+.pp-paso p { margin: 7px 0 0; color: var(--pp-suave); font-size: 0.99rem; max-width: 52ch; }
+
+/* ------------------------------- Precios ------------------------------- */
+
+.pp-precios { background: var(--pp-burdeos-hondo); }
+.pp-precios__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
+.pp-precios::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(13, 9, 6, 0.82), rgba(42, 7, 16, 0.45) 34%, rgba(42, 7, 16, 0.55) 68%, rgba(13, 9, 6, 0.9));
+}
+.pp-precios > .pp-wrap { position: relative; z-index: 2; }
+.pp-dos--precios { grid-template-columns: 1.15fr 0.85fr; }
+.pp-dos--precios .pp-pami { height: clamp(380px, 42vw, 520px); }
+
+.pp-tarifas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: clamp(44px, 6vw, 70px);
+  align-items: stretch;
+}
+
+.pp-tarifa {
+  display: flex;
+  flex-direction: column;
+  padding: 38px 34px;
+  border: 1px solid var(--pp-linea);
+  border-radius: 26px;
+  background: rgba(13, 9, 6, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.5s var(--pp-ease), border-color 0.5s, opacity 0.8s var(--pp-ease);
+}
+.pp-tarifa:hover { transform: translateY(-8px); border-color: rgba(232, 205, 143, 0.65); }
+.pp-tarifa h3 { font-size: 1.7rem; }
+.pp-tarifa__sello {
+  align-self: flex-start;
+  margin-bottom: 24px;
+  padding: 7px 14px;
+  border: 1px solid var(--pp-linea);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pp-oro-claro);
+}
+.pp-tarifa__desc { margin: 12px 0 0; color: var(--pp-suave); font-size: 0.96rem; }
+.pp-tarifa__precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 28px 0 0; }
+.pp-tarifa__precio strong { font-family: var(--pp-serif); font-weight: 500; font-size: 3.2rem; line-height: 1; }
+.pp-tarifa__precio span { color: var(--pp-suave); font-size: 0.9rem; font-weight: 700; }
+.pp-tarifa ul { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--pp-linea); margin-bottom: 34px; }
+.pp-tarifa .pp-btn { margin-top: auto; }
+
+.pp-tarifa--oro {
+  color: var(--pp-ink);
+  background: linear-gradient(165deg, var(--pp-oro-claro), var(--pp-oro) 70%);
+  border-color: transparent;
+  box-shadow: 0 40px 80px -34px rgba(201, 164, 92, 0.65);
+}
+.pp-tarifa--oro .pp-tarifa__sello { border-color: rgba(13, 9, 6, 0.4); color: var(--pp-ink); }
+.pp-tarifa--oro .pp-tarifa__desc,
+.pp-tarifa--oro .pp-tarifa__precio span { color: rgba(23, 16, 11, 0.72); }
+.pp-tarifa--oro ul { border-top-color: rgba(13, 9, 6, 0.22); }
+.pp-tarifa--oro li { color: rgba(23, 16, 11, 0.9); }
+.pp-tarifa--oro li::before { color: var(--pp-burdeos); }
+
+.pp-tarifas__nota { margin: 34px 0 0; text-align: center; font-size: 0.9rem; color: rgba(243, 234, 217, 0.66); }
+
+/* ----------------------------- Diagnóstico ----------------------------- */
+
+.pp-diag { margin-top: clamp(36px, 5vw, 56px); }
+.pp-nota-pie { margin: 22px 0 0; text-align: center; font-size: 0.85rem; color: rgba(243, 234, 217, 0.55); }
+
+/* ------------------------------- Sobre mí ------------------------------- */
+
+.pp-dos--sobre { grid-template-columns: 0.95fr 1.05fr; }
+.pp-dos--sobre .pp-pami { height: clamp(480px, 56vw, 680px); }
+.pp-cuerpo { margin: 24px 0 0; max-width: 54ch; color: rgba(23, 16, 11, 0.75); font-size: 1.06rem; }
+.pp-cita {
+  margin: 34px 0 0;
+  padding-left: 26px;
+  border-left: 2px solid var(--pp-oro);
+  font-family: var(--pp-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  line-height: 1.3;
+  color: var(--pp-burdeos);
+}
+.pp-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+.pp-chips li {
+  padding: 10px 18px;
+  border: 1px solid rgba(74, 13, 26, 0.3);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--pp-burdeos);
+}
+
+.pp-firma { display: flex; align-items: center; gap: 20px; margin-top: 38px; }
+.pp-firma img {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid var(--pp-oro);
+  box-shadow: 0 0 0 6px rgba(201, 164, 92, 0.16);
+}
+.pp-firma__nombre { margin: 0; font-family: var(--pp-serif); font-style: italic; font-size: 2rem; line-height: 1.1; color: var(--pp-ink); }
+.pp-firma__cargo { margin: 6px 0 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: #8a6a28; }
+
+/* ------------------------------- Reseñas ------------------------------- */
+
+.pp-resenas { background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(74, 13, 26, 0.7), transparent 70%), var(--pp-ink); }
+.pp-nota { display: inline-flex; align-items: center; gap: 12px; margin: 22px 0 0; color: var(--pp-suave); font-weight: 700; }
+.pp-nota strong { font-family: var(--pp-serif); font-weight: 500; font-size: 2.2rem; line-height: 1; color: var(--pp-crema); }
+.pp-estrellas { color: var(--pp-oro-claro); letter-spacing: 0.12em; }
+
+.pp-resenas__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: clamp(36px, 5vw, 56px) 0 34px;
+  padding: 0;
+  list-style: none;
+}
+.pp-resena {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 30px;
+  border: 1px solid var(--pp-linea);
+  border-radius: 22px;
+  background: linear-gradient(170deg, rgba(74, 13, 26, 0.35), rgba(13, 9, 6, 0.6));
+}
+.pp-resena blockquote { margin: 0; font-family: var(--pp-serif); font-style: italic; font-size: 1.22rem; line-height: 1.45; color: var(--pp-crema); }
+.pp-resena__autor { margin: auto 0 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pp-oro); }
+
+/* -------------------------------- FAQ -------------------------------- */
+
+.pp-faq__lista { margin: clamp(32px, 4vw, 48px) 0 28px; border-top: 1px solid var(--pp-linea); }
+.pp-faq__lista details { border-bottom: 1px solid var(--pp-linea); }
+.pp-faq__lista summary {
+  position: relative;
+  padding: 22px 44px 22px 4px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--pp-serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+.pp-faq__lista summary::-webkit-details-marker { display: none; }
+.pp-faq__lista summary::after {
+  content: '+';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--pp-sans);
+  font-size: 1.5rem;
+  color: var(--pp-oro);
+  transition: transform 0.35s var(--pp-ease);
+}
+.pp-faq__lista details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.pp-faq__lista details p { margin: 0 4px 18px; color: var(--pp-suave); max-width: 68ch; }
+
+/* ------------------------------- Cierre ------------------------------- */
+
+.pp-cierre { position: relative; display: flex; align-items: center; min-height: 92svh; overflow: clip; background: var(--pp-ink); }
+.pp-cierre__img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(58%, 860px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
+}
+.pp-cierre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--pp-ink) 30%, rgba(13, 9, 6, 0.72) 52%, rgba(13, 9, 6, 0.08) 78%),
+    linear-gradient(to bottom, rgba(13, 9, 6, 0.65), transparent 30%, transparent 72%, rgba(13, 9, 6, 0.85));
+}
+.pp-cierre > .pp-wrap { position: relative; z-index: 2; padding: 120px 0; }
+.pp-cierre__texto { max-width: 620px; }
+.pp-cierre h2 { font-size: clamp(2.8rem, 6.3vw, 5rem); }
+.pp-cierre__botones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+
+/* ----------------------- Revelado al hacer scroll ----------------------- */
+
+.pp .pm-reveal { transition-timing-function: var(--pp-ease); }
+
+/* ------------------------------ Adaptación ------------------------------ */
+
+@media (max-width: 980px) {
+  .pp-dos,
+  .pp-dos--proceso,
+  .pp-dos--precios,
+  .pp-dos--sobre { grid-template-columns: 1fr; }
+  .pp-dos--ofertas .pp-pami { order: -1; height: 460px; }
+  .pp-dos--proceso .pp-pami,
+  .pp-dos--sobre .pp-pami { height: 500px; }
+  .pp-dos--precios .pp-pami { height: 420px; }
+  .pp-ofertas { grid-template-columns: 1fr; }
+  .pp-oferta { min-height: 0; }
+  .pp-tarifas { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+  .pp-resenas__lista { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+  /* Móvil: los Pamis arriba y el texto debajo, sobre negro, para que se lea bien. */
+  .pp-cierre__img {
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 58%;
+    object-position: 60% 30%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 62%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 62%, transparent);
+  }
+  .pp-cierre::after { background: linear-gradient(to bottom, rgba(13, 9, 6, 0.5), transparent 20%, transparent 40%, var(--pp-ink) 60%); }
+  .pp-cierre { align-items: flex-end; }
+  .pp-cierre > .pp-wrap { padding: 46vh 0 72px; }
+}
+
+@media (max-width: 560px) {
+  .pp { font-size: 16px; }
+  .pp-wrap,
+  .pp-wrap--estrecho { width: calc(100% - 40px); }
+  .pp-hero__texto { padding-top: calc(var(--header-h) + 22px); }
+  .pp-hero .pp-eyebrow { letter-spacing: 0.2em; font-size: 0.62rem; gap: 10px; margin-bottom: 14px; }
+  .pp-hero .pp-eyebrow::before,
+  .pp-hero .pp-eyebrow::after { width: 22px; }
+  .pp-hero h1 { font-size: clamp(2.2rem, 10.4vw, 2.8rem); line-height: 1.04; }
+  .pp-hero__sub { margin-top: 14px; font-size: 0.98rem; line-height: 1.5; max-width: 34ch; }
+  .pp-hero__botones { margin-top: 20px; gap: 10px; }
+  .pp-hero__botones .pp-btn,
+  .pp-cierre__botones .pp-btn { flex: 1 1 100%; }
+  .pp-hero__nota { font-size: 0.78rem; }
+  .pp-hero__escena { height: 360px; margin-top: -48px; }
+  .pp-hero__escena img { object-position: 50% 58%; }
+  .pp-paso { grid-template-columns: 52px 1fr; gap: 14px; }
+  .pp-faq__lista summary { font-size: 1.12rem; }
+  .pp-firma img { width: 80px; height: 80px; }
+  .pp-firma__nombre { font-size: 1.7rem; }
+  .pp-marquesina__item > span { font-size: 1.3rem; }
+  .pp-tarifa { padding: 32px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-rise { opacity: 1; transform: none; animation: none; }
+  .pp-marquesina__pista { animation: none; }
+  .pp-btn,
+  .pp-oferta,
+  .pp-tarifa,
+  .pp-flecha,
+  .pp-disco { transition: none; }
+  .pp-hero__escena img { will-change: auto; }
+}

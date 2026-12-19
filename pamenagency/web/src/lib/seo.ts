@@ -3,6 +3,8 @@ import { site } from '@/content/site'
 
 type SeoOptions = {
   title: string
+  /** Título completo de la pestaña, si no vale el formato por defecto. */
+  fullTitle?: string
   description: string
   /** Ruta relativa, p. ej. `/servicios`. Se usa para canonical y og:url. */
   path: string
@@ -40,9 +42,10 @@ function upsertLink(rel: string, href: string) {
  * montar la ruta. El `index.html` incluye ya un juego por defecto para que
  * un rastreador que no ejecute JavaScript no encuentre la cabecera vacía.
  */
-export function useSeo({ title, description, path, jsonLd, noindex, type = 'website' }: SeoOptions) {
+export function useSeo({ title, fullTitle: tituloCompleto, description, path, jsonLd, noindex, type = 'website' }: SeoOptions) {
   useEffect(() => {
-    const fullTitle = path === '/' ? `${site.name} — ${site.tagline}` : `${title} · ${site.name}`
+    const fullTitle =
+      tituloCompleto ?? (path === '/' ? `${site.name} — ${site.tagline}` : `${title} · ${site.name}`)
     const url = `${site.url}${path === '/' ? '' : path}`
     const image = `${site.url}/og-image.png`
 
@@ -89,7 +92,7 @@ export function useSeo({ title, description, path, jsonLd, noindex, type = 'webs
     }
     // `jsonLd` se serializa para evitar re-ejecuciones por identidad de objeto.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, description, path, noindex, type, JSON.stringify(jsonLd ?? null)])
+  }, [title, tituloCompleto, description, path, noindex, type, JSON.stringify(jsonLd ?? null)])
 }
 
 /** Datos estructurados de la organización, comunes a todo el sitio. */

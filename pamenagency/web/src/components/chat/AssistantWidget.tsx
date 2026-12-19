@@ -5,7 +5,10 @@ import { site } from '@/content/site'
 type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
 const GREETING =
-  'Hola. Soy el asistente de IA de PaMenAgency: puedo contarte qué hacemos, ayudarte a elegir un servicio o resolver dudas sobre inteligencia artificial. Como sistema automático, puedo equivocarme — para algo importante, mejor contáctanos directamente.'
+  '¡Hola! Soy Pami, el asistente de IA de PaMenAgency. Puedo contarte qué hacemos, ayudarte a elegir un servicio o resolver dudas sobre inteligencia artificial. Soy un sistema automático y puedo equivocarme: para algo importante, mejor escribe a Pablo directamente.'
+
+/** Cara de Pami, la mascota de la agencia, que pone cara al asistente. */
+const PAMI_AVATAR = '/pami/pami-avatar.webp'
 
 /**
  * Asistente conversacional embebido en toda la web.
@@ -113,13 +116,18 @@ export function AssistantWidget() {
       <button
         ref={launcherRef}
         type="button"
-        className="pm-assistant__launcher"
+        className="pm-assistant__launcher pm-assistant__launcher--pami"
+        data-open={open}
         aria-expanded={open}
         aria-controls="pm-assistant-panel"
-        aria-label={open ? 'Cerrar el asistente de IA' : 'Abrir el asistente de IA, disponible 24 horas'}
+        aria-label={open ? 'Cerrar a Pami, el asistente de IA' : 'Abrir a Pami, el asistente de IA, disponible 24 horas'}
         onClick={() => setOpen((v) => !v)}
       >
-        <Icon name={open ? 'close' : 'chat'} size={22} />
+        {open ? (
+          <Icon name="close" size={22} />
+        ) : (
+          <img className="pm-assistant__pami" src={PAMI_AVATAR} alt="" width={64} height={64} />
+        )}
         {/* Es honesto: al ser un sistema automático, no tiene horario — está
             disponible siempre, así que el punto no simula una persona conectada. */}
         {!open && <span className="pm-assistant__status" aria-hidden="true" />}
@@ -132,15 +140,13 @@ export function AssistantWidget() {
           ref={panelRef}
           role="dialog"
           aria-modal="false"
-          aria-label="Asistente de IA de PaMenAgency"
+          aria-label="Pami, el asistente de IA de PaMenAgency"
         >
           <header className="pm-assistant__header">
             <div className="pm-row" style={{ gap: '0.5rem' }}>
-              <span className="pm-assistant__avatar" aria-hidden="true">
-                <Icon name="sparkles" size={16} />
-              </span>
+              <img className="pm-assistant__avatar pm-assistant__avatar--pami" src={PAMI_AVATAR} alt="" width={40} height={40} />
               <div>
-                <p className="pm-assistant__title">Asistente PaMenAgency</p>
+                <p className="pm-assistant__title">Pami · Asistente de PaMenAgency</p>
                 <p className="pm-assistant__subtitle">
                   <span className="pm-badge pm-badge--gold" style={{ padding: '0.1rem 0.5rem' }}>
                     IA

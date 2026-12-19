@@ -7,6 +7,7 @@ import { AssistantWidget } from '@/components/chat/AssistantWidget'
 import { FondoAmbiental } from './FondoAmbiental'
 import { capturarUtm } from '@/lib/utm'
 import { BlackFridayBarra } from '@/components/sections/BlackFridayPromo'
+import { VolverArriba, WhatsAppFlotante } from './Flotantes'
 
 /** Cada pestaña empieza arriba, salvo que se navegue a un ancla. */
 function ScrollToTop() {
@@ -72,6 +73,8 @@ export function Layout() {
       </main>
       <Footer />
       <CookieBanner />
+      <VolverArriba />
+      <WhatsAppFlotante />
       <AssistantWidget />
     </>
   )

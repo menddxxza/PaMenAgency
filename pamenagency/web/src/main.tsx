@@ -13,6 +13,7 @@ import './styles/pestanas.css'
 import './styles/estetica.css'
 import './styles/herramientas.css'
 import './styles/simple.css'
+import './styles/marca-pami.css'
 
 // Antes que cualquier otra cosa, para que capture hasta un fallo al montar.
 initSentry()

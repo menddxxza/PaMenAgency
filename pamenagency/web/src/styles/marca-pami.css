@@ -1,0 +1,254 @@
+/* ------------------------------------------------------------------
+   Piezas comunes a todas las pestañas con el lenguaje de la maqueta
+   de Pami (diciembre de 2026): marca en Playfair, botón de
+   diagnóstico de la cabecera, pie con la marca en grande, botón
+   flotante de WhatsApp, volver arriba y el asistente con la cara de Pami.
+   ------------------------------------------------------------------ */
+
+:root {
+  --pami-serif: 'Playfair Display', Georgia, serif;
+  --pami-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pami-ink: #0d0906;
+  --pami-oro: #c9a45c;
+  --pami-oro-claro: #e8cd8f;
+  --pami-crema: #f3ead9;
+  --pami-linea: rgba(201, 164, 92, 0.28);
+}
+
+/* ------------------------------- Marca ------------------------------- */
+
+.pm-wordmark.pm-wordmark--serif {
+  font-family: var(--pami-serif) !important;
+  font-weight: 500;
+  font-size: 1.32rem !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--pami-crema);
+}
+
+.pm-wordmark.pm-wordmark--serif .pm-wordmark__accent {
+  font-style: italic;
+  color: var(--pami-oro-claro);
+}
+
+.pf .pm-wordmark.pm-wordmark--serif { font-size: 1.5rem !important; }
+
+@media (max-width: 380px) {
+  .pt-header .pm-wordmark.pm-wordmark--serif { font-size: 1.12rem !important; }
+}
+
+/* ------------------------------ Cabecera ------------------------------ */
+
+.pt-header__cta {
+  min-height: 46px;
+  padding: 0 1.4rem;
+  font-family: var(--pami-sans);
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  color: var(--pami-ink);
+  background: linear-gradient(135deg, var(--pami-oro-claro), var(--pami-oro));
+}
+
+.pt-burger { min-height: 46px; }
+.pt-burger__label { font-family: var(--pami-sans); font-weight: 700; }
+
+.pt-header[data-scrolled='true'][data-menu='closed'] {
+  background: rgba(13, 9, 6, 0.86);
+  border-bottom-color: var(--pami-linea);
+}
+
+/* ------------------------------- Menú ------------------------------- */
+
+.pt-menu__label { font-family: var(--pami-serif); font-weight: 500; }
+
+.pt-menu__llamadas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.pt-menu__diag,
+.pt-menu__wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--pami-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.pt-menu__diag { color: var(--pami-ink); background: linear-gradient(135deg, var(--pami-oro-claro), var(--pami-oro)); }
+.pt-menu__wa { color: var(--pami-crema); border: 1px solid rgba(243, 234, 217, 0.4); }
+.pt-menu__wa:hover { border-color: var(--pami-oro-claro); color: var(--pami-oro-claro); }
+
+@media (max-width: 560px) {
+  .pt-menu__diag,
+  .pt-menu__wa { flex: 1 1 100%; }
+}
+
+/* -------------------------------- Pie -------------------------------- */
+
+.pf {
+  position: relative;
+  z-index: 1;
+  padding: 76px 0 0;
+  overflow: clip;
+  background: var(--pami-ink);
+  border-top: 1px solid var(--pami-linea);
+  font-family: var(--pami-sans);
+  color: var(--pami-crema);
+}
+
+.pf__wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+
+.pf__marca {
+  margin: 0;
+  font-family: var(--pami-serif);
+  font-size: clamp(3rem, 10.5vw, 9.5rem);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(180deg, var(--pami-oro-claro), rgba(201, 164, 92, 0.25));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pf__marca em { font-style: italic; }
+
+.pf__rejilla {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  margin-top: 64px;
+  padding-top: 52px;
+  border-top: 1px solid rgba(201, 164, 92, 0.16);
+}
+
+.pf__casa p { margin: 18px 0 0; max-width: 34ch; color: rgba(243, 234, 217, 0.72); font-size: 0.96rem; line-height: 1.6; }
+
+.pf__titulo {
+  margin: 0 0 16px;
+  font-family: var(--pami-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pami-oro);
+}
+
+.pf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+
+.pf__rejilla ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  color: rgba(243, 234, 217, 0.72);
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+
+.pf__rejilla ul a:hover { color: var(--pami-oro-claro); }
+
+.pf__fondo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 56px;
+  padding: 26px 0 calc(26px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(201, 164, 92, 0.16);
+  font-size: 0.85rem;
+  color: rgba(243, 234, 217, 0.55);
+}
+
+.pf__fondo p { margin: 0; }
+.pf__legal { display: flex !important; flex-wrap: wrap; gap: 4px 20px !important; }
+.pf__legal a,
+.pf__legal button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: rgba(243, 234, 217, 0.6);
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.pf__legal a:hover,
+.pf__legal button:hover { color: var(--pami-oro-claro); }
+
+@media (max-width: 980px) {
+  .pf__rejilla { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .pf__wrap { width: calc(100% - 40px); }
+  .pf__rejilla { grid-template-columns: 1fr; gap: 34px; }
+  .pf__fondo { justify-content: center; text-align: center; }
+  .pf__legal { justify-content: center; }
+}
+
+/* ------------------------- Botones flotantes ------------------------- */
+
+/* WhatsApp: encima del asistente, en la misma esquina. */
+.pm-whatsapp {
+  position: fixed;
+  right: calc(clamp(1rem, 3vw, 1.75rem) + 6px);
+  bottom: calc(clamp(1rem, 3vw, 1.75rem) + 76px);
+  z-index: var(--z-assistant);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1fa855;
+  border: 2px solid rgba(232, 205, 143, 0.7);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.75);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+}
+
+.pm-whatsapp:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 18px 38px -14px rgba(31, 168, 85, 0.7); }
+
+/* El asistente con la cara de Pami. */
+.pm-assistant__launcher--pami {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--pami-oro-claro);
+  background: var(--pami-ink);
+}
+
+.pm-assistant__launcher--pami[data-open='true'] {
+  background: linear-gradient(135deg, var(--pami-oro-claro), var(--pami-oro));
+  color: var(--pami-ink);
+}
+
+.pm-assistant__pami { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.pm-assistant__launcher--pami .pm-assistant__status { z-index: 1; }
+
+.pm-assistant__avatar--pami {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  object-fit: cover;
+  border: 1.5px solid var(--pami-oro);
+}
+
+.pm-assistant__panel { bottom: calc(clamp(1rem, 3vw, 1.75rem) + 76px); }
+
+/* Con el panel abierto, el botón de WhatsApp se aparta para no taparlo. */
+body:has(.pm-assistant__panel) .pm-whatsapp { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-whatsapp { transition: none; }
+}

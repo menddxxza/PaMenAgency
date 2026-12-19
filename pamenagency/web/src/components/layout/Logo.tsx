@@ -90,15 +90,14 @@ export function Logo({ variant = 'nav', size, asLink = true }: Props) {
       <Mark size={markSize} />
       {variant !== 'mark' && (
         <span
-          className="pm-wordmark"
+          className="pm-wordmark pm-wordmark--serif"
           style={{
             fontSize: variant === 'footer' ? 'clamp(1.1rem, 2.4vw, 1.4rem)' : '1.02rem',
             lineHeight: 1,
             whiteSpace: 'nowrap',
           }}
         >
-          {site.wordmark.first}{' '}
-          <span className="pm-wordmark__accent">{site.wordmark.second}</span>
+          PaMen<em className="pm-wordmark__accent">Agency</em>
         </span>
       )}
     </span>

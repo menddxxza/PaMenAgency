@@ -1,26 +1,34 @@
-import { Link } from 'react-router-dom'
-import { legalNav, moreResources, site, tabs } from '@/content/site'
+﻿import { Link } from 'react-router-dom'
+import { enlaceWhatsApp, legalNav, moreResources, site, tabs } from '@/content/site'
 import { openCookieSettings } from '@/lib/consent'
 import { Logo } from './Logo'
 
 /**
- * Pie: las seis pestañas, las páginas que ya no están en el menú (para que
- * sigan enlazadas y Google no las pierda), contacto y legal.
+ * Pie, con el diseño de la maqueta de Pami: la marca en grande con degradado
+ * dorado y, debajo, cuatro columnas. Recoge las pestañas, las páginas que ya
+ * no están en el menú (para que sigan enlazadas y Google no las pierda),
+ * contacto y legal.
  */
 export function Footer() {
   const year = new Date().getFullYear()
+  const instagram = site.social.find((s) => s.name === 'Instagram')?.url
+  const tiktok = site.social.find((s) => s.name === 'TikTok')?.url
 
   return (
-    <footer className="pt-footer">
-      <div className="pm-container">
-        <div className="pt-footer__top">
-          <div className="pt-footer__brand">
+    <footer className="pf">
+      <div className="pf__wrap">
+        <p className="pf__marca" aria-hidden="true">
+          PaMen<em>Agency</em>
+        </p>
+
+        <div className="pf__rejilla">
+          <div className="pf__casa">
             <Logo variant="footer" />
-            <p className="pt-footer__tagline">{site.tagline}</p>
+            <p>Automatización e IA para clínicas, asesorías, talleres y negocios de Jerez y de toda España.</p>
           </div>
 
-          <nav className="pt-footer__col" aria-label="Pestañas">
-            <h2 className="pt-footer__title">La web</h2>
+          <nav aria-label="Pestañas">
+            <h2 className="pf__titulo">La web</h2>
             <ul>
               {tabs.map((t) => (
                 <li key={t.to}>
@@ -30,8 +38,8 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav className="pt-footer__col" aria-label="Más recursos">
-            <h2 className="pt-footer__title">Más recursos</h2>
+          <nav aria-label="Más recursos">
+            <h2 className="pf__titulo">Más recursos</h2>
             <ul>
               {moreResources.map((r) => (
                 <li key={r.to}>
@@ -41,35 +49,45 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="pt-footer__col">
-            <h2 className="pt-footer__title">Escríbenos</h2>
+          <div>
+            <h2 className="pf__titulo">Contacto</h2>
             <ul>
               <li>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </li>
               {site.phone && (
                 <li>
                   <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
                 </li>
               )}
-              {site.social.map((s) =>
-                s.url ? (
-                  <li key={s.name}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">
-                      {s.name}
-                    </a>
-                  </li>
-                ) : null,
+              <li>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </li>
+              {instagram && (
+                <li>
+                  <a href={instagram} target="_blank" rel="noopener noreferrer">
+                    Instagram · @pamenagency
+                  </a>
+                </li>
+              )}
+              {tiktok && (
+                <li>
+                  <a href={tiktok} target="_blank" rel="noopener noreferrer">
+                    TikTok · @pamenagency
+                  </a>
+                </li>
               )}
             </ul>
           </div>
         </div>
 
-        <div className="pt-footer__bottom">
+        <div className="pf__fondo">
           <p>
-            © {year} {site.name}
+            © {year} {site.name} · Jerez de la Frontera
           </p>
-          <ul className="pt-footer__legal">
+          <ul className="pf__legal">
             {legalNav.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>
