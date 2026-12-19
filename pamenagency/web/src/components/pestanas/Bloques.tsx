@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useRevealRoot } from '@/lib/motion'
+import { enlaceWhatsApp } from '@/content/site'
+import { IconoWhatsApp } from '@/components/ui/IconoWhatsApp'
+import { PamiCabecera, usePosePami } from './PamiCabecera'
 
 /**
  * Piezas comunes de las seis pestañas.
@@ -27,9 +30,11 @@ export function CabeceraPestana({
   children?: React.ReactNode
 }) {
   const ref = useRevealRoot<HTMLElement>()
+  const pose = usePosePami()
   return (
-    <header className="pt-tabhead" ref={ref}>
+    <header className={pose ? 'pt-tabhead pt-tabhead--pami' : 'pt-tabhead'} ref={ref}>
       <div className="pm-container">
+        <div className="pt-tabhead__texto">
         <div className="pm-reveal">
           <Antetitulo>{antetitulo}</Antetitulo>
         </div>
@@ -46,6 +51,8 @@ export function CabeceraPestana({
             {children}
           </div>
         )}
+        </div>
+        {pose && <PamiCabecera pose={pose} />}
       </div>
     </header>
   )
@@ -95,13 +102,14 @@ export function LlamadaFinal({
       ¿Y si <em>empezamos</em>?
     </>
   ),
-  texto = 'La primera conversación, 30 minutos, es gratis.',
-  principal = { label: 'Cuéntanos tu caso', to: '/contacto' },
-  secundaria = { label: 'Pedir auditoría de IA', to: '/auditoria-ia' },
+  texto = 'Diagnóstico gratuito de 30 minutos. Sin compromiso.',
+  principal = { label: 'Pedir diagnóstico gratis', to: '/contacto' },
+  secundaria,
 }: {
   titulo?: React.ReactNode
   texto?: string
   principal?: { label: string; to: string }
+  /** Sin indicar: botón de WhatsApp. `null`: sin segundo botón. */
   secundaria?: { label: string; to: string } | null
 }) {
   return (
@@ -115,6 +123,12 @@ export function LlamadaFinal({
             {principal.label}
             <span aria-hidden="true">→</span>
           </Link>
+          {secundaria === undefined && (
+            <a className="pt-btn pt-btn--line" href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer">
+              <IconoWhatsApp />
+              Hablar por WhatsApp
+            </a>
+          )}
           {secundaria && (
             <Link className="pt-btn pt-btn--line" to={secundaria.to}>
               {secundaria.label}

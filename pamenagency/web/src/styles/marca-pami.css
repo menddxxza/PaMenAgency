@@ -252,3 +252,223 @@ body:has(.pm-assistant__panel) .pm-whatsapp { opacity: 0; pointer-events: none; 
 @media (prefers-reduced-motion: reduce) {
   .pm-whatsapp { transition: none; }
 }
+
+
+/* ==================================================================
+   Resto de pestañas con el estilo de la maqueta (2026-12-19)
+   Paleta negro cálido / burdeos / oro champán / crema, Playfair en
+   titulares y Manrope para leer. Se cambian los tokens de siempre para
+   que todas las piezas antiguas hereden el estilo sin reescribirlas.
+   ================================================================== */
+
+:root {
+  --pm-void: #0d0906;
+  --pm-black: #110b08;
+  --pm-surface: #17100b;
+  --pm-surface-2: #1f1510;
+  --pm-surface-3: #2a1c14;
+  --pm-velvet-sheen: #4a0d1a;
+  --pm-gold: #c9a45c;
+  --pm-gold-bright: #e8cd8f;
+  --pm-gold-deep: #8a6a28;
+  --pm-gold-soft: rgba(201, 164, 92, 0.12);
+  --pm-gold-line: rgba(201, 164, 92, 0.32);
+  --pm-paper: #f3ead9;
+  --pm-ink: #0d0906;
+  --pm-text: #f3ead9;
+  --pm-text-soft: #d8cbb3;
+  --pm-muted: #a9977f;
+  --pm-faint: #9a8875;
+  --pm-line: rgba(232, 205, 143, 0.1);
+  --pm-line-strong: rgba(232, 205, 143, 0.2);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cristal: linear-gradient(160deg, rgba(243, 234, 217, 0.055), rgba(243, 234, 217, 0.015) 55%, rgba(74, 13, 26, 0.12));
+  --cristal-borde: rgba(201, 164, 92, 0.2);
+  --degradado-clave: linear-gradient(100deg, #f2dcab 0%, #e8cd8f 30%, #c9a45c 62%, #e8cd8f 100%);
+}
+
+/* Fondo: seda burdeos arriba y negro cálido, como la maqueta */
+.pt-velvet.pt-ambiente {
+  background:
+    radial-gradient(ellipse 70% 50% at 8% 0%, rgba(74, 13, 26, 0.62), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 38%, rgba(42, 7, 16, 0.7), transparent 72%),
+    radial-gradient(ellipse 90% 55% at 50% 112%, rgba(42, 7, 16, 0.85), transparent 70%),
+    var(--pm-void);
+}
+
+/* Titulares: Playfair, peso medio, palabra clave en cursiva dorada */
+.pt-tabhead__title,
+.pm-pagehead__title,
+.pt-h2,
+.pt-final__title {
+  font-family: var(--pami-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.pt-tabhead__title em,
+.pt-h2 em,
+.pt-final__title em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Antetítulo: línea fina delante, Manrope muy espaciada */
+.pt-eyebrow,
+.pm-eyebrow {
+  font-family: var(--pami-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: var(--pami-oro);
+}
+.pt-eyebrow::before,
+.pm-eyebrow::before {
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  transform: none;
+}
+
+/* Botones en píldora, como los de la portada */
+.pt-btn {
+  border-radius: 999px;
+  font-family: var(--pami-sans);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pt-btn--gold {
+  color: var(--pami-ink);
+  background: linear-gradient(135deg, var(--pami-oro-claro), var(--pami-oro));
+  box-shadow: 0 16px 36px -18px rgba(201, 164, 92, 0.8);
+}
+.pt-btn--gold:hover { background: linear-gradient(135deg, #f2dcab, var(--pami-oro-claro)); }
+.pt-btn--line {
+  color: var(--pami-crema);
+  background: rgba(13, 9, 6, 0.28);
+  border: 1px solid rgba(243, 234, 217, 0.4);
+  box-shadow: none;
+}
+.pt-btn--line:hover { color: var(--pami-oro-claro); border-color: var(--pami-oro-claro); }
+.pt-btn svg { flex: none; }
+
+/* ------------------- Cabecera de pestaña con Pami ------------------- */
+
+.pt-tabhead--pami,
+.pm-pagehead--pami { text-align: left; }
+
+.pt-tabhead--pami > .pm-container,
+.pm-pagehead--pami > .pm-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  text-align: left;
+}
+.pt-tabhead--pami .pt-eyebrow,
+.pm-pagehead--pami .pm-eyebrow { justify-content: flex-start; text-align: left; }
+.pm-pagehead--pami .pm-eyebrow { display: flex; align-items: center; gap: 16px; }
+.pm-pagehead--pami .pm-eyebrow::before { margin-right: 0; }
+.pt-tabhead--pami .pt-tabhead__title,
+.pt-tabhead--pami .pt-tabhead__lead,
+.pm-pagehead--pami .pm-pagehead__title,
+.pm-pagehead--pami .pm-lead { margin-inline: 0; text-align: left; }
+.pt-tabhead--pami .pt-actions,
+.pm-pagehead--pami .pt-actions,
+.pm-pagehead--pami .pm-breadcrumb,
+.pm-pagehead--pami .pm-pagehead__texto > * { justify-content: flex-start; }
+.pt-tabhead--pami .pt-tabhead__title,
+.pm-pagehead--pami .pm-pagehead__title { max-width: 16ch; }
+
+.pami-cab {
+  position: relative;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.pami-cab__halo {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(201, 164, 92, 0.22), rgba(74, 13, 26, 0.3) 55%, transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.pami-cab__img {
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  height: clamp(300px, 32vw, 440px);
+  object-fit: contain;
+  animation: pami-cab-entra 0.9s var(--ease-out, ease-out) 0.2s both;
+}
+.pami-cab__img--recorte { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.55)); }
+.pami-cab__img--medio {
+  filter: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+.pami-cab__img--fondo {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+@keyframes pami-cab-entra {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 820px) {
+  .pt-tabhead--pami > .pm-container,
+  .pm-pagehead--pami > .pm-container { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pt-tabhead--pami { padding-top: 1.25rem; }
+  .pm-pagehead--pami { padding-top: calc(var(--header-h) + 0.75rem); }
+  .pami-cab,
+  .pm-pagehead--pami .pm-above > .pami-cab { order: -1; justify-content: flex-start; }
+  .pami-cab__img { height: 170px; animation-delay: 0s; }
+  .pami-cab__halo { left: 0; width: 190px; translate: -10px 0; bottom: 0; }
+  .pt-tabhead--pami .pt-tabhead__title { margin-top: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pami-cab__img { animation: none; }
+}
+/* --------------------------- Llamada final --------------------------- */
+
+.pt-final__inner {
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 60% 80% at 0% 0%, rgba(74, 13, 26, 0.7), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 100% 100%, rgba(201, 164, 92, 0.12), transparent 70%),
+    var(--pm-surface);
+  border: 1px solid var(--pami-linea);
+}
+.pt-final__inner::before { display: none; }
+
+/* Proyecto propio (bysalud), en Nosotros */
+.pt-propio { text-align: center; }
+.pt-propio__estado {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 8px 16px;
+  border: 1px solid var(--pami-linea);
+  border-radius: 999px;
+  font-family: var(--pami-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pami-oro-claro);
+}

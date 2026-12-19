@@ -16,6 +16,13 @@ export type Update = {
 
 export const updates: Update[] = [
   {
+    fecha: '2026-12-19',
+    titulo: 'Os presentamos a Pami',
+    texto:
+      'Cambiamos el diseño de toda la web y estrenamos mascota: Pami, el mini yo de Pablo. También es quien te atiende en el asistente de IA. En la portada, dos ofertas concretas, precios claros y el diagnóstico gratuito de 30 minutos.',
+    to: '/',
+  },
+  {
     fecha: '2026-09-21',
     titulo: 'Cuánto se gana con lo repetitivo',
     texto:
@@ -26,7 +33,7 @@ export const updates: Update[] = [
     fecha: '2026-09-17',
     titulo: 'Quién hay detrás de PaMenAgency',
     texto:
-      'Añadimos una sección con quién lleva la agencia, su experiencia y sus productos propios. Preferimos que sepas con quién hablas antes de escribirnos.',
+      'Añadimos una sección con quién lleva la agencia, su experiencia y su formación. Preferimos que sepas con quién hablas antes de escribirnos.',
     to: '/nosotros',
   },
   {

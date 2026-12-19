@@ -103,8 +103,8 @@ export const iaPymes: KnowledgeDoc = {
         },
         {
           type: 'callout',
-          label: 'Si quieres ver soluciones ya construidas',
-          text: 'IAPyme es el marketplace de PaMenAgency: catálogo real de automatizaciones y agentes hechos por otras pymes, en español y sin comisión por venta — un punto de partida más rápido que empezar desde cero.',
+          label: 'Si quieres empezar con algo ya hecho',
+          text: 'Las herramientas de PaMenAgency (facturas, presupuestos, incidencias y asistente) se usan desde el navegador, sin instalar nada y sin permanencia: un punto de partida más rápido que empezar desde cero.',
         },
       ],
     },

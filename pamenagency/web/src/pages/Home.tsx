@@ -480,6 +480,20 @@ export default function Home() {
               tareas repetitivas. Pami es mi mini yo: él presenta, yo monto los sistemas.
             </p>
             <blockquote className="pp-cita">«Hablas conmigo, no con un departamento.»</blockquote>
+            <dl className="pp-datos">
+              <div>
+                <dt>{founder.anosExperiencia} años</dt>
+                <dd>en el sector</dd>
+              </div>
+              <div>
+                <dt>+{founder.formacionesIa}</dt>
+                <dd>formaciones en IA</dd>
+              </div>
+              <div>
+                <dt>1 objetivo</dt>
+                <dd>que la IA te ahorre horas cada semana</dd>
+              </div>
+            </dl>
             <ul className="pp-chips">
               <li>Jerez de la Frontera</li>
               <li>Toda España</li>

@@ -5,9 +5,9 @@ export const site = {
   name: 'PaMenAgency',
   /** El nombre se compone en dos piezas para poder darle tratamiento visual. */
   wordmark: { first: 'PAMEN', second: 'AGENCY' },
-  tagline: 'Convierte la Inteligencia Artificial en una ventaja real.',
+  tagline: 'Automatizamos las tareas que te quitan tiempo.',
   description:
-    'PaMenAgency es una agencia de Inteligencia Artificial y centro de conocimiento. Ayudamos a personas, PYMEs y empresas a entender, implementar y aprovechar la IA con criterio.',
+    'PaMenAgency automatiza citas, mensajes, facturas y presupuestos para clínicas, asesorías, talleres y negocios de Jerez y de toda España. Diagnóstico gratuito de 30 minutos.',
   /** Dominio definitivo: se usa para canonical, OG y sitemap. */
   url: 'https://pamenagency.com',
   locale: 'es_ES',

@@ -1,5 +1,5 @@
 import { Antetitulo, Bloque, CabeceraPestana, LlamadaFinal, escalon } from '@/components/pestanas/Bloques'
-import { founder } from '@/content/founder'
+import { founder, proyectoPropio } from '@/content/founder'
 import { breadcrumbJsonLd, organizationJsonLd, useSeo } from '@/lib/seo'
 
 const formacion = [
@@ -37,7 +37,7 @@ export default function Nosotros() {
   useSeo({
     title: 'Quiénes somos',
     description:
-      'PaMenAgency es una agencia de Inteligencia Artificial y centro de conocimiento. Por qué existimos, cómo entendemos la IA y qué nos diferencia.',
+      'Quién hay detrás de PaMenAgency: Pablo Mendoza, en Jerez. Dos años en el sector, más de 4 formaciones en IA y un objetivo: que la IA te ahorre horas cada semana.',
     path: '/nosotros',
     jsonLd: [
       organizationJsonLd,
@@ -82,15 +82,29 @@ export default function Nosotros() {
                 <dd>en el sector</dd>
               </div>
               <div>
-                <dt>{founder.formacionesIa} formaciones</dt>
-                <dd>en inteligencia artificial</dd>
+                <dt>Más de {founder.formacionesIa}</dt>
+                <dd>formaciones en inteligencia artificial</dd>
               </div>
               <div>
-                <dt>{founder.productos.length} productos propios</dt>
-                <dd>{founder.productos.join(', ')}</dd>
+                <dt>Un objetivo</dt>
+                <dd>que la IA te ahorre horas cada semana</dd>
               </div>
             </dl>
           </div>
+        </div>
+      </Bloque>
+
+      <Bloque estrecho>
+        <div className="pt-propio pm-reveal">
+          <Antetitulo>Proyecto propio</Antetitulo>
+          <h2 className="pt-h2">
+            Y mientras, <em>{proyectoPropio.nombre}</em>.
+          </h2>
+          <p className="pt-text">
+            {proyectoPropio.descripcion} Lo estamos construyendo con lo mismo que aplicamos en los negocios de
+            nuestros clientes.
+          </p>
+          <span className="pt-propio__estado">{proyectoPropio.estado}</span>
         </div>
       </Bloque>
 
