@@ -27,6 +27,47 @@ function ScrollToTop() {
   return null
 }
 
+/**
+ * Móvil: los botones flotantes (WhatsApp, Pami y volver arriba) se apartan
+ * mientras se baja leyendo, para no tapar textos ni botones, y vuelven en
+ * cuanto se sube, cerca de arriba o al llegar al pie. En escritorio no
+ * cambia nada. Solo pone un atributo en <body>; el resto es CSS (marca-pami.css).
+ */
+function FlotantesAlLeer() {
+  useEffect(() => {
+    const movil = window.matchMedia('(max-width: 760px)')
+    let ultimo = window.scrollY
+    let pendiente = false
+    const poner = (ocultos: boolean) => {
+      if (ocultos) document.body.dataset.flotantes = 'ocultos'
+      else delete document.body.dataset.flotantes
+    }
+    const revisar = () => {
+      pendiente = false
+      const y = window.scrollY
+      const alFinal = y + window.innerHeight >= document.documentElement.scrollHeight - 260
+      if (!movil.matches || y < 160 || alFinal) poner(false)
+      else if (y > ultimo + 6) poner(true)
+      else if (y < ultimo - 6) poner(false)
+      ultimo = y
+    }
+    const onScroll = () => {
+      if (!pendiente) {
+        pendiente = true
+        requestAnimationFrame(revisar)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    movil.addEventListener('change', revisar)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      movil.removeEventListener('change', revisar)
+      poner(false)
+    }
+  }, [])
+  return null
+}
+
 /** Cambio de pestaña: la nueva entra con un fundido corto. */
 function PageFade({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -59,6 +100,7 @@ export function Layout() {
         Saltar al contenido
       </a>
       <ScrollToTop />
+      <FlotantesAlLeer />
       {/* Terciopelo con luces difusas y formas de cristal, fijo detrás de todo. */}
       <FondoAmbiental />
       {/* Black Friday 2026: desaparece sola al cerrar la campaña. */}

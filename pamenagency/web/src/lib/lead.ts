@@ -56,7 +56,7 @@ export async function enviarLead({
     // sigue al mailto
   }
 
-  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
+  window.location.href = `mailto:${site.buzonFormularios}?subject=${encodeURIComponent(
     asunto,
   )}&body=${encodeURIComponent(cuerpo)}`
   return 'mail'

@@ -36,9 +36,12 @@ function isAllowedOrigin(origin: string | undefined): origin is string {
 }
 
 interface LeadPayload {
+  /** 'contacto' = formulario corto de /contacto (dic. 2026): sin puntuación. */
+  origen?: string
   nombre: string
   empresa?: string
-  email: string
+  /** En el formulario corto basta con email O teléfono/WhatsApp. */
+  email?: string
   telefono?: string
   sector?: string
   necesidad?: string
@@ -49,7 +52,7 @@ interface LeadPayload {
   tamano?: string
   objetivo?: string
   mensaje: string
-  score: number
+  score?: number
   utm_source?: string
   utm_medium?: string
   utm_campaign?: string
@@ -60,11 +63,29 @@ interface LeadPayload {
 function isValidLead(body: unknown): body is LeadPayload {
   if (!body || typeof body !== 'object') return false
   const b = body as Record<string, unknown>
+  const emailOk = typeof b.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim())
+  const telOk =
+    typeof b.telefono === 'string' &&
+    /^[+\d][\d\s().-]*$/.test(b.telefono.trim()) &&
+    b.telefono.replace(/\D/g, '').length >= 9
+
+  // Formulario corto de /contacto: nombre + (email o WhatsApp) + tarea, sin puntuación.
+  if (b.origen === 'contacto') {
+    return (
+      typeof b.nombre === 'string' &&
+      b.nombre.trim().length >= 2 &&
+      (emailOk || telOk) &&
+      typeof b.mensaje === 'string' &&
+      b.mensaje.trim().length >= 3 &&
+      b.mensaje.length <= 2000
+    )
+  }
+
+  // Resto de formularios (auditoría, Black Friday, referidos…): como siempre.
   return (
     typeof b.nombre === 'string' &&
     b.nombre.trim().length >= 2 &&
-    typeof b.email === 'string' &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()) &&
+    emailOk &&
     typeof b.mensaje === 'string' &&
     b.mensaje.trim().length >= 10 &&
     typeof b.score === 'number' &&
@@ -127,14 +148,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const lead = req.body as LeadPayload
   const from = process.env.RESEND_FROM || DEFAULT_FROM
   const leadsEmail = process.env.LEADS_EMAIL || DEFAULT_LEADS_EMAIL
-  const routed: 'ventas' | 'automatico' = lead.score >= 4 ? 'ventas' : 'automatico'
+  const corto = lead.origen === 'contacto'
+  const score = typeof lead.score === 'number' ? lead.score : 0
+  const routed: 'ventas' | 'automatico' = score >= 4 ? 'ventas' : 'automatico'
 
   const detalle = [
-    `Puntuación: ${lead.score} (${routed === 'ventas' ? 'asignado a ventas' : 'seguimiento automático'})`,
+    corto
+      ? 'Formulario de contacto (pide diagnóstico gratis)'
+      : `Puntuación: ${score} (${routed === 'ventas' ? 'asignado a ventas' : 'seguimiento automático'})`,
     `Nombre: ${lead.nombre}`,
     lead.empresa && `Empresa: ${lead.empresa}`,
-    `Email: ${lead.email}`,
-    lead.telefono && `Teléfono: ${lead.telefono}`,
+    lead.email && `Email: ${lead.email}`,
+    lead.telefono && `${corto ? 'WhatsApp / teléfono' : 'Teléfono'}: ${lead.telefono}`,
     lead.cargo && `Cargo: ${lead.cargo}`,
     lead.tamano && `Tamaño de empresa: ${lead.tamano}`,
     lead.sector && `Sector: ${lead.sector}`,
@@ -148,15 +173,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     lead.utm_term && `Término (utm_term): ${lead.utm_term}`,
     lead.utm_content && `Contenido (utm_content): ${lead.utm_content}`,
     '',
-    lead.mensaje,
+    corto ? `Tarea que más tiempo le quita: ${lead.mensaje}` : lead.mensaje,
   ]
     .filter(Boolean)
     .join('\n')
 
-  const asunto =
-    routed === 'ventas'
-      ? `Lead caliente (${lead.score}/5) — ${lead.nombre}`
-      : `Nuevo lead (${lead.score}/5) — ${lead.nombre}`
+  const asunto = corto
+    ? `Diagnóstico gratis — ${lead.nombre}`
+    : routed === 'ventas'
+      ? `Lead caliente (${score}/5) — ${lead.nombre}`
+      : `Nuevo lead (${score}/5) — ${lead.nombre}`
 
   let avisoEnviado = false
   try {

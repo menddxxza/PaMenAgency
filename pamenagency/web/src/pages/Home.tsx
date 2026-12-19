@@ -5,7 +5,7 @@ import { faqs } from '@/content/faq'
 import { enlaceWhatsApp, site } from '@/content/site'
 import { services } from '@/content/services'
 import { founder } from '@/content/founder'
-import { perfilGoogle, resenas } from '@/content/resenas'
+import { mediaResenas, perfilGoogle, resenas } from '@/content/resenas'
 import { planesMantenimiento } from '@/content/mantenimiento'
 import { facturas } from '@/content/herramientas'
 import { DiagnosticTool } from '@/components/sections/DiagnosticTool'
@@ -524,14 +524,15 @@ export default function Home() {
             <h2 id="pp-resenas">
               Lo que dicen <em>de nosotros</em>.
             </h2>
-            <p className="pp-nota" aria-label={`${perfilGoogle.media} de 5 estrellas en ${perfilGoogle.total} reseñas de Google`}>
-              <strong>{perfilGoogle.media}</strong>
+            {/* El número anunciado es el de las tarjetas que se enseñan (todas reales, de Google). */}
+            <p className="pp-nota" aria-label={`${mediaResenas} de 5 estrellas en ${resenas.length} reseñas de Google`}>
+              <strong>{mediaResenas}</strong>
               <span className="pp-estrellas" aria-hidden="true">★★★★★</span>
-              <span>{perfilGoogle.total} reseñas</span>
+              <span>{resenas.length} reseñas de Google</span>
             </p>
           </div>
           <ul className="pp-resenas__lista">
-            {resenas.slice(0, 3).map((r, i) => (
+            {resenas.map((r, i) => (
               <li key={r.autor} className="pp-resena pm-reveal" style={{ transitionDelay: `${i * 100}ms` }}>
                 <span className="pp-estrellas" role="img" aria-label={`${r.estrellas} de 5 estrellas`}>
                   {'★'.repeat(r.estrellas)}

@@ -61,9 +61,9 @@ export default function Contacto() {
             <div>
               <Antetitulo>Qué pasa después</Antetitulo>
               <ol className="pt-pasos">
-                <li>Leemos tu mensaje y te respondemos por email.</li>
-                <li>Si hace falta, hablamos media hora para entender el caso.</li>
-                <li>Te decimos qué haríamos, en qué orden y qué descartaríamos.</li>
+                <li>Te escribo yo, Pablo, por WhatsApp o por email, como me lo hayas dejado.</li>
+                <li>Buscamos media hora para ver esa tarea contigo.</li>
+                <li>Te digo qué haría, en qué orden y qué descartaría.</li>
               </ol>
             </div>
 

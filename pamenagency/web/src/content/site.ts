@@ -12,7 +12,16 @@ export const site = {
   url: 'https://pamenagency.com',
   locale: 'es_ES',
   lang: 'es',
+  /**
+   * Correo que se ENSEÑA en la web (menú, contacto, pie, textos legales).
+   * Pablo (2026-12-19): sigue siendo el Gmail hasta que él confirme
+   * expresamente que hola@pamenagency.com existe y recibe correo; entonces
+   * se cambia aquí, en `buzonFormularios`, en index.html (noscript),
+   * public/llms.txt, api/chat.ts y LEADS_EMAIL en Vercel.
+   */
   email: 'soporte.atiende@gmail.com',
+  /** Buzón al que va el respaldo por `mailto:` de los formularios. */
+  buzonFormularios: 'soporte.atiende@gmail.com',
   phone: '+34 600 366 395' as string | null,
   /** Número de WhatsApp en formato internacional sin espacios ni «+» (wa.me). */
   whatsapp: '34600366395' as string | null,

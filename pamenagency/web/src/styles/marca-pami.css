@@ -169,7 +169,10 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 56px;
-  padding: 26px 0 calc(26px + env(safe-area-inset-bottom, 0px));
+  /* Hueco abajo del alto de los botones flotantes (WhatsApp + Pami, y
+     «volver arriba» a la izquierda): al llegar al final, la línea legal
+     queda por encima de ellos y se lee y se toca entera. */
+  padding: 26px 0 calc(clamp(1rem, 3vw, 1.75rem) + 150px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid rgba(201, 164, 92, 0.16);
   font-size: 0.85rem;
   color: rgba(243, 234, 217, 0.55);
@@ -494,4 +497,38 @@ body:has(.pm-assistant__panel) .pm-whatsapp { opacity: 0; pointer-events: none; 
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--pami-oro-claro);
+}
+/* ---------------- Formulario de contacto corto (/contacto) ---------------- */
+.pm-contacto-corto { display: grid; gap: 1.15rem; }
+.pm-contacto-corto .pm-label { font-size: 0.95rem; font-weight: 700; color: var(--pm-text); }
+/* 16 px: con menos, el iPhone hace zoom al tocar el campo. Altura cómoda para el pulgar. */
+.pm-contacto-corto .pm-input,
+.pm-contacto-corto .pm-textarea { font-size: 16px; padding: 0.95rem 1.05rem; border-radius: 14px; }
+.pm-contacto-corto .pm-input { min-height: 52px; }
+.pm-contacto-corto .pm-textarea { min-height: 104px; }
+.pm-contacto-corto__legal { display: grid; gap: 0.5rem; }
+.pm-contacto-corto .pm-checkbox { font-size: 0.84rem; line-height: 1.5; }
+.pm-contacto-corto .pm-checkbox input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--pami-oro, #c9a45c); }
+.pm-contacto-corto .pm-btn { min-height: 56px; margin-top: 0.2rem; }
+.pm-contacto-corto__nota { margin: -0.35rem 0 0; text-align: center; font-size: 0.8rem; color: rgba(243, 234, 217, 0.62); }
+.pm-contacto-corto__aviso { margin: 0; font-size: 0.88rem; color: var(--pm-muted); }
+.pm-contacto-corto--ok { text-align: center; justify-items: center; }
+.pm-contacto-corto--ok h3 { margin: 0; font-family: var(--pami-serif, 'Playfair Display', serif); font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.3rem); }
+.pm-contacto-corto--ok p { margin: 0; max-width: 34ch; color: var(--pm-muted); }
+.pm-contacto-corto__check {
+  display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+  color: #1a0f08; background: linear-gradient(135deg, #e8cd8f, #c9a45c);
+}
+/* ---- Móvil: los flotantes se apartan mientras se baja leyendo (ver Layout.tsx) ---- */
+.pm-whatsapp,
+.pm-assistant__launcher,
+.pm-backtotop { transition-property: transform, opacity, visibility, translate, box-shadow, color, border-color; }
+body[data-flotantes='ocultos'] .pm-whatsapp,
+body[data-flotantes='ocultos'] .pm-assistant__launcher:not([data-open='true']),
+body[data-flotantes='ocultos'] .pm-backtotop {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  translate: 0 22px;
+  pointer-events: none;
+  transition-duration: 0.28s;
 }

@@ -10,8 +10,6 @@ export type Resena = { autor: string; estrellas: number; texto: string }
 
 export const perfilGoogle = {
   url: 'https://www.google.com/maps?cid=1203266041437577627',
-  media: '5,0',
-  total: 4,
 }
 
 export const resenas: Resena[] = [
@@ -32,3 +30,14 @@ export const resenas: Resena[] = [
     texto: 'Un trato excelente desde el primer dia, encantado de trabajar con el!',
   },
 ]
+
+/**
+ * Media de las reseñas que se ENSEÑAN, con coma decimal («5,0»). La web
+ * anuncia el número de tarjetas que muestra, no el total de Google, para que
+ * siempre cuadren. Si se añade aquí una reseña real nueva, todo se actualiza solo.
+ */
+export const mediaResenas = (
+  resenas.reduce((s, r) => s + r.estrellas, 0) / Math.max(resenas.length, 1)
+)
+  .toFixed(1)
+  .replace('.', ',')
