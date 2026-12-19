@@ -117,6 +117,15 @@
 
 .pf__marca em { font-style: italic; }
 
+/* Desde el 19/12 el pie lleva el logo de Pablo en imagen (las letras se cortaban) */
+.pf__marca:has(img) { background: none; color: inherit; white-space: normal; line-height: 0; }
+.pf__marca img {
+  display: block;
+  width: min(100%, 980px);
+  height: auto;
+  margin-inline: auto;
+}
+
 .pf__rejilla {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;

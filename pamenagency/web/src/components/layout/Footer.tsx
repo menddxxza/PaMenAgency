@@ -17,8 +17,9 @@ export function Footer() {
   return (
     <footer className="pf">
       <div className="pf__wrap">
-        <p className="pf__marca" aria-hidden="true">
-          PaMen<em>Agency</em>
+        <p className="pf__marca">
+          <img src="/logo-pamenagency.webp" width={2059} height={489} loading="lazy" decoding="async"
+            alt="PaMenAgency" />
         </p>
 
         <div className="pf__rejilla">

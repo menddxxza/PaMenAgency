@@ -452,12 +452,52 @@
 /* ----------------------------- Diagnóstico ----------------------------- */
 
 .pp-diag { margin-top: clamp(36px, 5vw, 56px); }
+/* Las preguntas del diagnóstico son h2 por accesibilidad, pero no titulares:
+   sin esto heredaban el tamaño gigante de .pp h2. */
+.pp .pp-diag h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.22;
+  letter-spacing: 0;
+  text-wrap: balance;
+  margin-bottom: 1.5rem;
+}
 .pp-nota-pie { margin: 22px 0 0; text-align: center; font-size: 0.85rem; color: rgba(243, 234, 217, 0.55); }
 
 /* ------------------------------- Sobre mí ------------------------------- */
 
 .pp-dos--sobre { grid-template-columns: 0.95fr 1.05fr; }
 .pp-dos--sobre .pp-pami { height: clamp(480px, 56vw, 680px); }
+/* Foto de Pablo recortada, sobre un disco burdeos con filo dorado */
+.pp-retrato {
+  position: relative;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: clamp(480px, 52vw, 640px);
+}
+.pp-retrato__disco {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: min(88%, 520px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6a1426, var(--pp-burdeos) 45%, var(--pp-burdeos-hondo));
+  box-shadow: 0 0 0 1px rgba(201, 164, 92, 0.55), 0 0 0 10px rgba(201, 164, 92, 0.08), 0 40px 80px -30px rgba(42, 7, 16, 0.6);
+}
+.pp-retrato img {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+}
+
 .pp-cuerpo { margin: 24px 0 0; max-width: 54ch; color: rgba(23, 16, 11, 0.75); font-size: 1.06rem; }
 .pp-cita {
   margin: 34px 0 0;
@@ -620,6 +660,7 @@
   .pp-dos--ofertas .pp-pami { order: -1; height: 460px; }
   .pp-dos--proceso .pp-pami,
   .pp-dos--sobre .pp-pami { height: 500px; }
+  .pp-retrato { height: 460px; }
   .pp-dos--precios .pp-pami { height: 420px; }
   .pp-ofertas { grid-template-columns: 1fr; }
   .pp-oferta { min-height: 0; }

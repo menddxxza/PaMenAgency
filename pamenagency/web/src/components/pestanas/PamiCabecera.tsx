@@ -14,15 +14,15 @@ import { useLocation } from 'react-router-dom'
 type Pose = { src: string; ancho: number; alto: number; alt: string; recorte?: boolean; medio?: boolean }
 
 const POSES: Record<string, Pose> = {
-  portatil: { src: '/pami/pose-portatil.webp', ancho: 345, alto: 746, alt: 'Pami trabajando con un portátil', recorte: true },
-  movil: { src: '/pami/pose-movil.webp', ancho: 488, alto: 660, alt: 'Pami sentado mirando el móvil', recorte: true },
-  brazos: { src: '/pami/pose-brazos-cruzados.webp', ancho: 452, alto: 1115, alt: 'Pami con los brazos cruzados', recorte: true },
-  pulgar: { src: '/pami/pose-pulgar.webp', ancho: 444, alto: 735, alt: 'Pami guiñando un ojo con el pulgar hacia arriba', recorte: true, medio: true },
-  senalando: { src: '/pami/pose-senalando.webp', ancho: 322, alto: 806, alt: 'Pami señalando', recorte: true },
-  cascos: { src: '/pami/pose-cascos.webp', ancho: 412, alto: 643, alt: 'Pami con cascos, sentado y concentrado', recorte: true },
-  sorpresa: { src: '/pami/pose-sorpresa.webp', ancho: 420, alto: 740, alt: 'Pami sorprendido, con las manos en la cara', recorte: true, medio: true },
-  proceso: { src: '/pami/pose-libreta.webp', ancho: 324, alto: 716, alt: 'Pami tomando notas en una libreta', recorte: true },
-  precios: { src: '/pami/pose-gafas.webp', ancho: 313, alto: 746, alt: 'Pami con gafas de sol y los brazos cruzados', recorte: true },
+  portatil: { src: '/pami/pose-portatil.webp', ancho: 654, alto: 1400, alt: 'Pami trabajando con un portátil', recorte: true },
+  movil: { src: '/pami/pose-movil.webp', ancho: 1005, alto: 1303, alt: 'Pami sentado mirando el móvil', recorte: true },
+  brazos: { src: '/pami/pose-brazos-cruzados.webp', ancho: 575, alto: 1400, alt: 'Pami con los brazos cruzados', recorte: true },
+  pulgar: { src: '/pami/pose-pulgar.webp', ancho: 862, alto: 1400, alt: 'Pami guiñando un ojo con el pulgar hacia arriba', recorte: true, medio: true },
+  senalando: { src: '/pami/pose-senalando.webp', ancho: 553, alto: 1400, alt: 'Pami señalando', recorte: true },
+  cascos: { src: '/pami/pose-cascos.webp', ancho: 812, alto: 1260, alt: 'Pami con cascos, sentado y concentrado', recorte: true },
+  sorpresa: { src: '/pami/pose-sorpresa.webp', ancho: 793, alto: 1400, alt: 'Pami sorprendido, con las manos en la cara', recorte: true, medio: true },
+  proceso: { src: '/pami/pose-libreta.webp', ancho: 634, alto: 1400, alt: 'Pami tomando notas en una libreta', recorte: true },
+  precios: { src: '/pami/pose-gafas.webp', ancho: 588, alto: 1400, alt: 'Pami con gafas de sol y los brazos cruzados', recorte: true },
 }
 
 const POR_RUTA: [string, keyof typeof POSES][] = [

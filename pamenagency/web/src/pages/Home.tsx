@@ -466,9 +466,10 @@ export default function Home() {
       {/* ---------------- Sobre mí ---------------- */}
       <section className="pp-section pp-crema" id="sobre-mi" aria-labelledby="pp-sobre">
         <div className="pp-wrap pp-dos pp-dos--sobre">
-          <figure className="pp-pami pp-pami--crema pm-reveal">
-            <img src="/pami/pami-sobre-mi.webp" width={820} height={1093} loading="lazy" decoding="async"
-              alt="Pami saludando con una mano en el pecho" />
+          <figure className="pp-retrato pm-reveal">
+            <span className="pp-retrato__disco" aria-hidden="true" />
+            <img src={founder.recorte} width={1500} height={2000} loading="lazy" decoding="async"
+              alt={`${founder.nombre}, fundador de PaMenAgency`} />
           </figure>
           <div className="pm-reveal">
             <Antetitulo>Sobre mí</Antetitulo>
@@ -500,8 +501,6 @@ export default function Home() {
               <li>Sin intermediarios</li>
             </ul>
             <div className="pp-firma">
-              <img src={founder.foto} alt={`${founder.nombre}, fundador de PaMenAgency`} width={800} height={1067}
-                loading="lazy" decoding="async" />
               <div>
                 <p className="pp-firma__nombre">{founder.nombre}</p>
                 <p className="pp-firma__cargo">Fundador de PaMenAgency</p>
