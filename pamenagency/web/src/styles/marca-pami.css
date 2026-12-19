@@ -298,14 +298,28 @@ body:has(.pm-assistant__panel) .pm-whatsapp { opacity: 0; pointer-events: none; 
   --degradado-clave: linear-gradient(100deg, #f2dcab 0%, #e8cd8f 30%, #c9a45c 62%, #e8cd8f 100%);
 }
 
-/* Fondo: seda burdeos arriba y negro cálido, como la maqueta */
+/* Fondo de todas las pestañas: el mismo terciopelo fotográfico de la portada,
+   fijo detrás del contenido y un punto más oscuro para que se lean los textos
+   largos. Sin las manchas de luz ni las formas de cristal pintadas, que sobre
+   una tela real quedaban falsas. */
 .pt-velvet.pt-ambiente {
   background:
-    radial-gradient(ellipse 70% 50% at 8% 0%, rgba(74, 13, 26, 0.62), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 100% 38%, rgba(42, 7, 16, 0.7), transparent 72%),
-    radial-gradient(ellipse 90% 55% at 50% 112%, rgba(42, 7, 16, 0.85), transparent 70%),
+    linear-gradient(to bottom, rgba(13, 9, 6, 0.2), rgba(13, 9, 6, 0.42) 55%, rgba(13, 9, 6, 0.62)),
+    url('/pami/hero-terciopelo.webp') 50% 40% / cover no-repeat,
     var(--pm-void);
 }
+@media (max-width: 700px) {
+  .pt-velvet.pt-ambiente {
+    background:
+      linear-gradient(to bottom, rgba(13, 9, 6, 0.2), rgba(13, 9, 6, 0.42) 55%, rgba(13, 9, 6, 0.62)),
+      url('/pami/hero-terciopelo-movil.webp') 50% 50% / cover no-repeat,
+      var(--pm-void);
+  }
+}
+.pt-velvet.pt-ambiente::after,
+.pt-ambiente .pt-ambiente__luz,
+.pt-ambiente .pt-ambiente__forma,
+.pt-ambiente .pt-ambiente__puntos { display: none; }
 
 /* Titulares: Playfair, peso medio, palabra clave en cursiva dorada */
 .pt-tabhead__title,
