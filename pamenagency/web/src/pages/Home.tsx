@@ -5,7 +5,7 @@ import { faqs } from '@/content/faq'
 import { enlaceWhatsApp, site } from '@/content/site'
 import { services } from '@/content/services'
 import { founder } from '@/content/founder'
-import { mediaResenas, perfilGoogle, resenas } from '@/content/resenas'
+import { perfilGoogle, resenas } from '@/content/resenas'
 import { planesMantenimiento } from '@/content/mantenimiento'
 import { facturas } from '@/content/herramientas'
 import { DiagnosticTool } from '@/components/sections/DiagnosticTool'
@@ -524,11 +524,11 @@ export default function Home() {
             <h2 id="pp-resenas">
               Lo que dicen <em>de nosotros</em>.
             </h2>
-            {/* El número anunciado es el de las tarjetas que se enseñan (todas reales, de Google). */}
-            <p className="pp-nota" aria-label={`${mediaResenas} de 5 estrellas en ${resenas.length} reseñas de Google`}>
-              <strong>{mediaResenas}</strong>
+            {/* Nota y total tal como salen en la ficha de Google (content/resenas.ts). */}
+            <p className="pp-nota" aria-label={`${perfilGoogle.nota} de 5 estrellas en ${perfilGoogle.total} reseñas de Google`}>
+              <strong>{perfilGoogle.nota}</strong>
               <span className="pp-estrellas" aria-hidden="true">★★★★★</span>
-              <span>{resenas.length} reseñas de Google</span>
+              <span>{perfilGoogle.total} reseñas de Google</span>
             </p>
           </div>
           <ul className="pp-resenas__lista">
@@ -537,7 +537,11 @@ export default function Home() {
                 <span className="pp-estrellas" role="img" aria-label={`${r.estrellas} de 5 estrellas`}>
                   {'★'.repeat(r.estrellas)}
                 </span>
-                <blockquote>«{r.texto}»</blockquote>
+                {r.texto ? (
+                  <blockquote>«{r.texto}»</blockquote>
+                ) : (
+                  <p className="pp-resena__sintexto">Valoró con {r.estrellas} estrellas, sin comentario escrito.</p>
+                )}
                 <p className="pp-resena__autor">{r.autor}</p>
               </li>
             ))}
