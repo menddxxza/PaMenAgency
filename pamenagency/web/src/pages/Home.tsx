@@ -380,8 +380,8 @@ export default function Home() {
                 <span>/ mes</span>
               </p>
               <ul>
-                <li>Planes de 19, 49 y 99&nbsp;€ al mes</li>
-                <li>Sin permanencia</li>
+                <li>Planes de 19, 49 y 99&nbsp;€ al mes, sin permanencia</li>
+                <li>Las cuatro en un pack, por 99&nbsp;€ al mes</li>
                 <li>Se usan desde el navegador</li>
               </ul>
               <Link className="pp-btn pp-btn--linea" to="/herramientas">

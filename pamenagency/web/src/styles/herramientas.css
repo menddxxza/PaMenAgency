@@ -275,6 +275,23 @@
 .pt-herr-planes__pie { display: grid; justify-items: center; text-align: center; margin-top: 1.5rem; }
 .pt-herr-planes__pie .pt-actions { justify-content: center; }
 
+/* ── Pago anual y pack ── */
+.pt-herr-plan__anual { margin-top: -0.4rem; color: var(--pm-text-soft); font-size: 0.95rem; }
+.pt-herr-pack {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 26px;
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, rgba(201, 160, 99, 0.24), transparent 70%), linear-gradient(160deg, #4a1218, #1e0507);
+  border: 1px solid rgba(232, 203, 148, 0.5);
+}
+.pt-herr-pack__compra { display: grid; gap: 0.9rem; }
+.pt-herr-pack__enlaces { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.pt-herr-pack__enlaces a { display: block; padding: 0.6rem 1rem; border-radius: 12px; border: 1px solid var(--pm-gold-line); color: var(--pm-text); font-size: 0.95rem; text-decoration: none; }
+.pt-herr-pack__enlaces a:hover, .pt-herr-pack__enlaces a:focus-visible { background: rgba(201, 160, 99, 0.18); }
+
 /* ── Próximamente ── */
 .pt-herr-pronto-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2rem; }
 .pt-herr-pronto-item { padding: 1.5rem; border-radius: 20px; border: 1px dashed var(--pm-gold-line); background: rgba(35, 8, 9, 0.45); }
@@ -284,6 +301,7 @@
 @media (max-width: 900px) {
   .pt-herr-tarjeta { grid-template-columns: 1fr; }
   .pt-herr-doc { order: -1; padding-bottom: 2.2rem; }
+  .pt-herr-pack { grid-template-columns: 1fr; }
   .pt-herr-planes { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; }
 }
 @media (max-width: 640px) {

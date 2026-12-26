@@ -57,8 +57,17 @@ export default function Terminos() {
       </p>
       <p>
         Con una cuenta gratuita dispones de los usos de prueba que indica cada herramienta, sin
-        tarjeta. Los planes de pago son mensuales, sin permanencia, se cobran a través de Stripe y se
-        cambian o cancelan desde «Mi plan». Los precios se muestran sin IVA.
+        tarjeta. Los planes de pago se cobran por adelantado a través de Stripe, al mes o al año, y se
+        renuevan solos por el mismo periodo hasta que los canceles. Se cambian o cancelan desde «Mi
+        plan»; si cancelas, no se te vuelve a cobrar y conservas el plan hasta el final del periodo que
+        ya has pagado. Los precios se muestran sin IVA. Los límites de uso son mensuales también en el
+        pago anual.
+      </p>
+      <p>
+        El pack incluye las cuatro herramientas en su plan Profesional, con una cuenta en cada una.
+        Quien lo compra activa las demás con un enlace y puede cambiar la cuenta de cada herramienta
+        una vez al mes. Si el pack se cancela o no se puede cobrar, esas cuentas vuelven al plan gratis
+        y conservan sus datos.
       </p>
       <p>
         Las herramientas usan inteligencia artificial y pueden equivocarse: conviene revisar el

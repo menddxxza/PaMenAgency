@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Antetitulo, Bloque, CabeceraPestana, LlamadaFinal, escalon } from '@/components/pestanas/Bloques'
 import { Check, EntradaHerramienta } from '@/components/sections/HerramientaPiezas'
+import { PackHerramientas } from '@/components/sections/PackHerramientas'
 import { PlanesHerramienta } from '@/components/sections/PlanesHerramienta'
 import { herramientas, type Herramienta } from '@/content/herramientas'
 import { site } from '@/content/site'
@@ -102,6 +103,7 @@ function Contenido({ h }: { h: Herramienta }) {
       </Bloque>
 
       <PlanesHerramienta h={h} />
+      <PackHerramientas />
 
       <Bloque estrecho>
         <p className="pt-herr-datos pm-reveal">

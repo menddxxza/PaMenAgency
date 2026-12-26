@@ -1,8 +1,14 @@
 /**
  * Herramientas de pago de PaMenAgency: aplicaciones listas para usar que viven
- * dentro de la web (pamenagency.com/<ruta>). Precios decididos por Pablo
- * (noviembre de 2026), al mes y sin IVA.
+ * dentro de la web (pamenagency.com/<ruta>). Precios al mes decididos por Pablo
+ * (noviembre de 2026); anual y pack, en diciembre de 2026. Sin IVA.
  */
+
+/** Pagando el año entero se cobran diez meses. */
+export const precioAnual = (alMes: number) => alMes * 10
+
+/** Las cuatro herramientas en su plan Profesional. Se compra en «Mi plan», desde cualquiera de ellas. */
+export const pack = { precio: 99, anual: precioAnual(99) }
 
 export type PlanHerramienta = {
   nombre: string

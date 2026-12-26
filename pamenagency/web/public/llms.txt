@@ -18,7 +18,7 @@ Precios de partida sin IVA; cada proyecto se presupuesta por escrito según su a
 
 ## Herramientas
 
-Aplicaciones listas para usar en el navegador, desde 19 €/mes sin IVA y con prueba gratis sin registro.
+Aplicaciones listas para usar en el navegador, desde 19 €/mes sin IVA y con prueba gratis sin registro. Planes de cada herramienta: Básico 19 €/mes, Profesional 49 €/mes y Empresa 99 €/mes; al año, 190 €, 490 € y 990 € (dos meses gratis). Pack con las cuatro en el plan Profesional: 99 €/mes o 990 €/año.
 
 - [Lector de facturas](https://pamenagency.com/herramientas/facturas): lee facturas, comprueba que cuadran y suma en euros lo repetido, lo que no cuadra y las subidas de proveedor.
 - [Asistente de documentos](https://pamenagency.com/herramientas/asistente): responde con los documentos de la empresa, citando página y fragmento.

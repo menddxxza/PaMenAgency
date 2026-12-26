@@ -41,7 +41,7 @@ DOS OFERTAS CONCRETAS
 1. Para clínicas y negocios con citas: recordatorios por WhatsApp, confirmación y cancelación en un toque, lista de espera para los huecos libres y recuperación de huecos cancelados. Empieza con el diagnóstico gratis.
 2. Para asesorías, talleres y oficinas: facturas leídas y ordenadas solas, presupuestos preparados en minutos y documentos siempre localizados, con las herramientas Atiende AI.
 
-HERRAMIENTAS ATIENDE AI (listas para usar, desde el navegador, sin instalar nada y sin permanencia; planes Básico 19 €, Profesional 49 € y Empresa 99 € al mes, sin IVA; más detalle en /herramientas)
+HERRAMIENTAS ATIENDE AI (listas para usar, desde el navegador, sin instalar nada y sin permanencia; planes Básico 19 €, Profesional 49 € y Empresa 99 € al mes, o 190 €, 490 € y 990 € al año, que son dos meses gratis; pack con las cuatro en el plan Profesional por 99 € al mes o 990 € al año, que se elige en «Mi plan» dentro de cualquiera de ellas; todo sin IVA; más detalle en /herramientas)
 - Lector de facturas: la IA lee las facturas, comprueba que cuadran y las deja listas para la gestoría.
 - Asistente de documentos: el equipo pregunta y obtiene respuestas de los documentos de la empresa, citando la página.
 - Gestor de incidencias: los clientes abren incidencias y llegan clasificadas a la persona que toca.

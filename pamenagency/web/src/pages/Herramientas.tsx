@@ -1,7 +1,8 @@
 import { Antetitulo, Bloque, CabeceraPestana, EnlaceFlecha, LlamadaFinal, escalon } from '@/components/pestanas/Bloques'
-import { herramientas, proximamente, type Herramienta } from '@/content/herramientas'
+import { herramientas, precioAnual, proximamente, type Herramienta } from '@/content/herramientas'
 import { site } from '@/content/site'
 import { Check, EntradaHerramienta, Ilustracion } from '@/components/sections/HerramientaPiezas'
+import { PackHerramientas } from '@/components/sections/PackHerramientas'
 import { PlanesHerramienta } from '@/components/sections/PlanesHerramienta'
 import { breadcrumbJsonLd, useSeo } from '@/lib/seo'
 
@@ -24,13 +25,18 @@ export default function Herramientas() {
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         url: `${site.url}${h.ruta}`,
-        offers: h.planes.map((p) => ({
-          '@type': 'Offer',
-          name: p.nombre,
-          price: String(p.precio),
-          priceCurrency: 'EUR',
-          description: p.ventajas.join(' · '),
-        })),
+        offers: h.planes.flatMap((p) =>
+          [
+            [p.nombre, p.precio],
+            [`${p.nombre}, pago anual`, precioAnual(p.precio)],
+          ].map(([name, precio]) => ({
+            '@type': 'Offer',
+            name,
+            price: String(precio),
+            priceCurrency: 'EUR',
+            description: p.ventajas.join(' · '),
+          })),
+        ),
       })),
     ],
   })
@@ -48,6 +54,8 @@ export default function Herramientas() {
       />
 
       {herramientas.map((h) => <BloqueHerramienta key={h.slug} h={h} />)}
+
+      <PackHerramientas />
 
       {proximamente.length > 0 && (
       <Bloque>

@@ -1,6 +1,6 @@
 import { Antetitulo, Bloque, escalon } from '@/components/pestanas/Bloques'
 import { Check, EntradaHerramienta } from '@/components/sections/HerramientaPiezas'
-import type { Herramienta } from '@/content/herramientas'
+import { precioAnual, type Herramienta } from '@/content/herramientas'
 
 /** Los tres planes de una herramienta, en la pestaña Herramientas y en su propia página. */
 export function PlanesHerramienta({ h }: { h: Herramienta }) {
@@ -14,7 +14,7 @@ export function PlanesHerramienta({ h }: { h: Herramienta }) {
           {h.planesLema[2]}
         </h2>
         <p className="pt-text">
-          Sin permanencia. Al mes, sin IVA.
+          Al mes, sin permanencia, o al año con dos meses gratis. Sin IVA.
         </p>
       </div>
       <div className="pt-herr-planes">
@@ -30,6 +30,7 @@ export function PlanesHerramienta({ h }: { h: Herramienta }) {
               <b>{p.precio} €</b>
               <span>/mes</span>
             </p>
+            <p className="pt-herr-plan__anual">o {precioAnual(p.precio)} € al año</p>
             <ul>
               {p.ventajas.map((v) => (
                 <li key={v}>
