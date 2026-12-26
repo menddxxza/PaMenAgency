@@ -42,6 +42,7 @@ const slugsFrom = (source) => [...source.matchAll(/slug:\s*'([^']+)'/g)].map((m)
 
 async function collect() {
   const services = slugsFrom(await readFile(join(root, 'src/content/services.ts'), 'utf8'))
+  const tools = slugsFrom(await readFile(join(root, 'src/content/herramientas.ts'), 'utf8'))
   const solutions = slugsFrom(await readFile(join(root, 'src/content/solutions.ts'), 'utf8'))
   const sectors = slugsFrom(await readFile(join(root, 'src/content/useCases.ts'), 'utf8'))
 
@@ -54,7 +55,7 @@ async function collect() {
     docs.push(...slugsFrom(await readFile(join(knowledgeDir, file), 'utf8')))
   }
 
-  return { services, solutions, sectors, docs }
+  return { services, tools, solutions, sectors, docs }
 }
 
 const urlEntry = (path, priority, changefreq, lastmod) =>
@@ -67,11 +68,12 @@ const urlEntry = (path, priority, changefreq, lastmod) =>
     '  </url>',
   ].join('\n')
 
-const { services, solutions, sectors, docs } = await collect()
+const { services, tools, solutions, sectors, docs } = await collect()
 const today = new Date().toISOString().slice(0, 10)
 
 const entries = [
   ...staticRoutes.map(([path, p, freq]) => urlEntry(path, p, freq, today)),
+  ...tools.map((slug) => urlEntry(`/herramientas/${slug}`, 0.9, 'monthly', today)),
   ...solutions.map((slug) => urlEntry(`/soluciones/${slug}`, 0.8, 'monthly', today)),
   ...sectors.map((slug) => urlEntry(`/sectores/${slug}`, 0.7, 'monthly', today)),
   ...services.map((slug) => urlEntry(`/servicios/${slug}`, 0.7, 'monthly', today)),
@@ -92,6 +94,6 @@ if (!existsSync(dist)) {
 await writeFile(join(dist, 'sitemap.xml'), xml, 'utf8')
 console.log(
   `sitemap.xml generado con ${entries.length} URLs ` +
-    `(${staticRoutes.length} fijas, ${solutions.length} soluciones, ${sectors.length} sectores, ` +
+    `(${staticRoutes.length} fijas, ${tools.length} herramientas, ${solutions.length} soluciones, ${sectors.length} sectores, ` +
     `${services.length} servicios, ${docs.length} guías).`,
 )

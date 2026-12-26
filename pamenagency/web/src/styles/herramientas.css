@@ -347,3 +347,21 @@
 .pt-herr-inci__chip--persona { color: var(--pm-gold-bright); background: var(--pm-ink); }
 @keyframes herr-chip { 0% { opacity: 0; transform: translateY(6px) scale(0.9); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pt-herr-inci__chip { animation: none; opacity: 1; transform: none; } }
+
+/* ── Página de cada herramienta ── */
+.pt-herr-tarjeta .pt-arrowlink { margin-top: 1rem; }
+.pt-herr-como { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; max-width: 62rem; margin-inline: auto; }
+.pt-herr-como--ancho { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); max-width: none; gap: clamp(2rem, 4vw, 3.5rem); }
+.pt-herr-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #1e0507; border: 1px solid var(--pm-gold-line); box-shadow: 0 40px 90px -40px rgba(201, 160, 99, 0.45); }
+.pt-herr-como--ancho .pt-herr-video { aspect-ratio: 16 / 9; }
+.pt-herr-pasos { counter-reset: paso; display: grid; gap: 1.4rem; margin: 1.8rem 0 0; padding: 0; list-style: none; }
+.pt-herr-pasos li { counter-increment: paso; position: relative; padding-left: 3.4rem; }
+.pt-herr-pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; font-weight: 700; color: var(--pm-ink); background: linear-gradient(135deg, var(--pm-gold-bright), var(--pm-gold)); }
+.pt-herr-pasos h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; color: var(--pm-text); }
+.pt-herr-pasos p { margin-top: 0.25rem; color: var(--pm-text-soft); }
+.pt-herr-ver { max-width: 46rem; margin: 2rem auto 0; }
+.pt-herr-datos { text-align: center; color: var(--pm-text-soft); }
+@media (max-width: 900px) {
+  .pt-herr-como, .pt-herr-como--ancho { grid-template-columns: 1fr; }
+  .pt-herr-como:not(.pt-herr-como--ancho) .pt-herr-video { width: min(100%, 320px); margin-inline: auto; }
+}

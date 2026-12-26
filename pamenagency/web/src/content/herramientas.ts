@@ -19,6 +19,10 @@ export type Herramienta = {
   frase: string
   descripcion: string
   puntos: string[]
+  /** Página propia (/herramientas/<slug>): vídeo en public/videos/<slug>.mp4, tres pasos y lo que se ve dentro. */
+  video: { segundos: number; horizontal?: boolean }
+  pasos: [string, string][]
+  ver: { titulo: [string, string, string]; texto: string; puntos: string[] }
   prueba: string
   planes: PlanHerramienta[]
   /** Bloque de planes: antetítulo, titular (la palabra en oro va aparte) y nota. */
@@ -40,6 +44,17 @@ export const facturas: Herramienta = {
     'Revisas solo lo que no cuadra',
     'Exporta a Excel para tu gestoría',
   ],
+  video: { segundos: 68, horizontal: true },
+  pasos: [
+    ['Sube la factura', 'PDF, escaneo o foto del móvil.'],
+    ['La IA la lee y la comprueba', 'NIF, fechas, importes y si ya la tenías.'],
+    ['Revisas solo lo dudoso', 'Y exportas todo a Excel para tu gestoría.'],
+  ],
+  ver: {
+    titulo: ['Los errores, ', 'en euros', '.'],
+    texto: 'El informe del mes suma lo que está en juego y te dice qué factura mirar.',
+    puntos: ['Facturas repetidas, antes de pagarlas dos veces', 'Bases, IVA y totales que no cuadran', 'Proveedores que te han subido el precio', 'Informe para imprimir o guardar en PDF'],
+  },
   prueba: '20 facturas gratis para probar. Sin tarjeta.',
   planes: [
     {
@@ -82,6 +97,17 @@ export const asistente: Herramienta = {
     'Si no lo sabe, no se lo inventa',
     'Permisos por departamento',
   ],
+  video: { segundos: 38 },
+  pasos: [
+    ['Sube tus documentos', 'Manuales, normas, contratos… en PDF, Word o texto.'],
+    ['Tu equipo pregunta', 'Como se lo preguntaría a un compañero.'],
+    ['Responde con la fuente', 'Con el documento, la página y el fragmento marcado.'],
+  ],
+  ver: {
+    titulo: ['Descubre qué ', 'falta', ' por escribir.'],
+    texto: 'Las preguntas que se quedan sin respuesta se juntan en una lista para el responsable.',
+    puntos: ['Las preguntas parecidas, agrupadas', 'Si falta el documento o es cuestión de permisos', 'El fragmento exacto, resaltado en cada respuesta', 'Cada uno ve solo los documentos que le tocan'],
+  },
   prueba: '30 preguntas gratis para probar. Sin tarjeta.',
   planes: [
     {
@@ -125,6 +151,17 @@ export const incidencias: Herramienta = {
     'Asignación por reglas a cada persona',
     'Historial de cada cliente',
   ],
+  video: { segundos: 53 },
+  pasos: [
+    ['Tu cliente la abre', 'Desde un formulario con tu nombre.'],
+    ['Se clasifica sola', 'Con su categoría, su prioridad y su plazo.'],
+    ['Llega a quien toca', 'Y queda guardada en el historial del cliente.'],
+  ],
+  ver: {
+    titulo: ['Lo urgente, ', 'en rojo', '.'],
+    texto: 'Un semáforo de plazos para el día a día y un informe para ver el mes entero.',
+    puntos: ['Verde, ámbar o rojo, según el plazo', 'Aviso de averías que se repiten en un cliente', 'Informe del mes para imprimir o guardar en PDF', 'Lo dudoso, a revisar por una persona'],
+  },
   prueba: '30 incidencias gratis para probar. Sin tarjeta.',
   planes: [
     {
@@ -167,6 +204,17 @@ export const presupuestos: Herramienta = {
     'PDF con tu logo y aceptación en línea',
     'Aviso cuando toca llamar al cliente',
   ],
+  video: { segundos: 60 },
+  pasos: [
+    ['Cuenta el trabajo', 'Con una nota de voz, unas fotos o por escrito.'],
+    ['Sale el borrador', 'Con tus partidas y tus precios. Tú lo revisas.'],
+    ['Tu cliente lo acepta', 'Desde el móvil, con un clic. Y te avisamos.'],
+  ],
+  ver: {
+    titulo: ['Sabes cuánto ', 'ganas', ' antes de enviarlo.'],
+    texto: 'Pon lo que te cuesta cada partida y verás tu margen. Tu cliente nunca lo ve.',
+    puntos: ['Coste y margen de cada partida', 'Beneficio previsto de lo que tienes enviado', 'Hasta tres opciones: básica, completa y premium', 'Tu cliente elige la suya y la acepta en línea'],
+  },
   prueba: '15 presupuestos gratis para probar. Sin tarjeta.',
   planes: [
     {

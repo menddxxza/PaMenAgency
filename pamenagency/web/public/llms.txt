@@ -16,6 +16,15 @@ Precios de partida sin IVA; cada proyecto se presupuesta por escrito según su a
 - [Formación](https://pamenagency.com/servicios/formacion): formación aplicada sobre casos reales del equipo.
 - [Mantenimiento mensual](https://pamenagency.com/servicios#mantenimiento): Esencial 49 €/mes, Profesional 99 €/mes y Avanzado 199 €/mes, con alcance por contrato; nunca soporte ilimitado ni 24/7.
 
+## Herramientas
+
+Aplicaciones listas para usar en el navegador, desde 19 €/mes sin IVA y con prueba gratis sin registro.
+
+- [Lector de facturas](https://pamenagency.com/herramientas/facturas): lee facturas, comprueba que cuadran y suma en euros lo repetido, lo que no cuadra y las subidas de proveedor.
+- [Asistente de documentos](https://pamenagency.com/herramientas/asistente): responde con los documentos de la empresa, citando página y fragmento.
+- [Gestor de incidencias](https://pamenagency.com/herramientas/incidencias): clasifica, prioriza y asigna las incidencias de los clientes, con semáforo de plazos.
+- [Presupuestos para reformas](https://pamenagency.com/herramientas/presupuestos): borrador con la tarifa propia desde voz, fotos o texto, con margen y hasta tres opciones para el cliente.
+
 ## Sectores prioritarios
 
 Industria y fabricación, logística y distribución, servicios profesionales e inmobiliarias y gestión de activos. Las oportunidades descritas son hipótesis que se validan con cada empresa.
