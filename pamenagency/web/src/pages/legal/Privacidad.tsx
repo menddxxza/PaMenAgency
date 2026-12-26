@@ -19,7 +19,11 @@ export default function Privacidad() {
       </ul>
 
       <h2>2. Qué datos tratamos</h2>
-      <p>Este sitio recoge datos personales únicamente en un caso: el formulario de contacto.</p>
+      <p>
+        Este sitio recoge datos personales en dos casos: el formulario de contacto y las
+        herramientas con cuenta (Facturas, Asistente, Incidencias y Presupuestos).
+      </p>
+      <h3>En el formulario de contacto</h3>
       <ul>
         <li>Datos identificativos: nombre y, si lo indicas, empresa.</li>
         <li>Datos de contacto: correo electrónico y, opcionalmente, teléfono.</li>
@@ -34,9 +38,32 @@ export default function Privacidad() {
         adecuado si empezamos a trabajar juntos.
       </p>
 
+      <h3>En las herramientas</h3>
+      <ul>
+        <li>
+          Datos de la cuenta: nombre, empresa, correo electrónico y contraseña. La contraseña no se
+          guarda: se guarda una huella de la que no se puede recuperar.
+        </li>
+        <li>
+          El contenido que subas o escribas: facturas, documentos, preguntas, incidencias,
+          presupuestos, fotos y notas de voz, y los datos de clientes o proveedores que incluyan.
+        </li>
+        <li>
+          Datos del plan contratado. El pago se hace en la página de Stripe: los datos de la tarjeta
+          no pasan por nuestros servidores.
+        </li>
+        <li>
+          En la demo sin registro no pedimos ningún dato. Lo que se escriba o se suba en ella se
+          borra automáticamente en menos de 48 horas, salvo que decidas guardar tu cuenta.
+        </li>
+      </ul>
+      <p>
+        Si subes documentos con datos de otras personas, debes estar legitimado para hacerlo.
+      </p>
+
       <h3>Lo que no recogemos</h3>
       <ul>
-        <li>No hay registro de usuarios ni cuentas.</li>
+        <li>Para navegar por la web no hace falta registrarse ni crear una cuenta.</li>
         <li>No se crean perfiles ni se toman decisiones automatizadas sobre las personas.</li>
         <li>
           El diagnóstico de la web se calcula íntegramente en tu navegador: sus respuestas no se
@@ -54,6 +81,11 @@ export default function Privacidad() {
         <li>
           <strong>Mantener la comunicación</strong> derivada de esa consulta mientras siga abierta.
         </li>
+        <li>
+          <strong>Prestar el servicio de las herramientas</strong> que uses o contrates. Base
+          jurídica: la ejecución del contrato, que son las condiciones que aceptas al crear la cuenta
+          o al entrar en la demo.
+        </li>
       </ul>
       <p>
         No se utilizan tus datos para enviarte comunicaciones comerciales no solicitadas ni se
@@ -66,6 +98,10 @@ export default function Privacidad() {
         y, después, durante los plazos de prescripción legalmente aplicables a posibles
         responsabilidades. Transcurridos esos plazos, se suprimen.
       </p>
+      <p>
+        Los datos de las herramientas se conservan mientras tengas la cuenta. Puedes descargarlos y
+        borrar la cuenta con todo su contenido desde la propia herramienta, cuando quieras.
+      </p>
 
       <h2>5. Destinatarios</h2>
       <p>
@@ -76,6 +112,10 @@ export default function Privacidad() {
       <p>
         Proveedores utilizados: Vercel Inc. (alojamiento web) y Google LLC (Gmail, correo
         electrónico).
+      </p>
+      <p>
+        En las herramientas intervienen además Neon (base de datos), Groq (lectura de textos, fotos y
+        notas de voz con inteligencia artificial) y Stripe (pagos).
       </p>
 
       <h2>6. Transferencias internacionales</h2>

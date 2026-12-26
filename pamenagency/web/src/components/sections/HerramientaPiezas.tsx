@@ -106,12 +106,12 @@ export function EntradaHerramienta({ ruta, compacto = false }: { ruta: string; c
           Abre en unos días
         </span>
       ) : (
-        <a className="pt-btn pt-btn--gold" href={`${ruta}#/registro`}>
-          Probar gratis <span aria-hidden="true">→</span>
+        <a className="pt-btn pt-btn--gold" href={`${ruta}#/demo`}>
+          Probar sin registrarte <span aria-hidden="true">→</span>
         </a>
       )}
-      <a className="pt-btn pt-btn--line" href={ruta}>
-        {compacto ? 'Entrar' : 'Ya tengo cuenta · Entrar'}
+      <a className="pt-btn pt-btn--line" href={altas === false ? ruta : `${ruta}#/registro`}>
+        {compacto ? 'Entrar' : 'Crear cuenta o entrar'}
       </a>
     </div>
   )

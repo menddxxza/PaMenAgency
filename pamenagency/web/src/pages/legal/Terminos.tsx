@@ -5,7 +5,7 @@ export default function Terminos() {
   return (
     <LegalPage
       title="Términos y condiciones"
-      description="Condiciones de uso del sitio web de PaMenAgency y del formulario de contacto."
+      description="Condiciones de uso del sitio web de PaMenAgency, de sus herramientas y del formulario de contacto."
       path="/legal/terminos"
     >
       <h2>1. Ámbito</h2>
@@ -48,27 +48,48 @@ export default function Terminos() {
         incluye datos de terceros, cuenta con legitimación para hacerlo.
       </p>
 
-      <h2>6. Propiedad intelectual</h2>
+      <h2>6. Herramientas con cuenta y demo</h2>
+      <p>
+        Facturas, Asistente, Incidencias y Presupuestos se pueden probar sin registrarse, en una demo
+        con datos de ejemplo y un número pequeño de usos. La demo es temporal: su contenido se borra
+        automáticamente en menos de 48 horas, salvo que guardes tu cuenta. No subas a la demo
+        documentos que no quieras tratar así.
+      </p>
+      <p>
+        Con una cuenta gratuita dispones de los usos de prueba que indica cada herramienta, sin
+        tarjeta. Los planes de pago son mensuales, sin permanencia, se cobran a través de Stripe y se
+        cambian o cancelan desde «Mi plan». Los precios se muestran sin IVA.
+      </p>
+      <p>
+        Las herramientas usan inteligencia artificial y pueden equivocarse: conviene revisar el
+        resultado antes de contabilizar una factura, enviar un presupuesto o tomar una decisión.
+      </p>
+      <p>
+        Quien usa una herramienta conserva sus documentos y datos, y garantiza que puede subirlos. Se
+        puede descargar todo y borrar la cuenta desde la propia herramienta.
+      </p>
+
+      <h2>7. Propiedad intelectual</h2>
       <p>
         Los contenidos del sitio están protegidos conforme se detalla en el aviso legal. Se permite
         la cita con indicación de la fuente; no se autoriza su explotación comercial sin permiso
         previo por escrito.
       </p>
 
-      <h2>7. Enlaces</h2>
+      <h2>8. Enlaces</h2>
       <p>
         El sitio puede contener enlaces a recursos externos. {site.name} no controla esos recursos
         ni responde de sus contenidos, disponibilidad o políticas.
       </p>
 
-      <h2>8. Disponibilidad y modificaciones</h2>
+      <h2>9. Disponibilidad y modificaciones</h2>
       <p>
         {site.name} puede modificar, suspender o retirar total o parcialmente los contenidos del
         sitio, así como estos términos, sin necesidad de aviso previo. La versión aplicable es la
         publicada en el momento del acceso.
       </p>
 
-      <h2>9. Ley aplicable</h2>
+      <h2>10. Ley aplicable</h2>
       <p>
         Estos términos se rigen por la legislación española. Para cualquier controversia, las
         partes se someten a los juzgados y tribunales que correspondan conforme a la normativa
