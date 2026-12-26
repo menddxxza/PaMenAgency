@@ -6,7 +6,7 @@ export default function Terminos() {
     <LegalPage
       title="Términos y condiciones"
       description="Condiciones de uso del sitio web de PaMenAgency, de sus herramientas y del formulario de contacto."
-      path="/legal/terminos"
+      path="/legal/terminos" updated="26 de diciembre de 2026"
     >
       <h2>1. Ámbito</h2>
       <p>

@@ -130,7 +130,7 @@ function BloqueHerramienta({ h }: { h: Herramienta }) {
               className={`pt-herr-plan pm-reveal${p.destacado ? ' pt-herr-plan--destacado' : ''}`}
               style={escalon(i + 1, 90)}
             >
-              {p.destacado && <span className="pt-herr-plan__etiqueta">El más elegido</span>}
+              {p.destacado && <span className="pt-herr-plan__etiqueta">Recomendado</span>}
               <h3>{p.nombre}</h3>
               <p className="pt-herr-plan__precio">
                 <b>{p.precio} €</b>

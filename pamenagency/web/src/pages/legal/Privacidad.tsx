@@ -6,7 +6,7 @@ export default function Privacidad() {
     <LegalPage
       title="Política de privacidad"
       description="Qué datos personales trata PaMenAgency, con qué finalidad, durante cuánto tiempo y qué derechos puedes ejercer."
-      path="/legal/privacidad"
+      path="/legal/privacidad" updated="26 de diciembre de 2026"
     >
       <h2>1. Responsable del tratamiento</h2>
       <ul>
