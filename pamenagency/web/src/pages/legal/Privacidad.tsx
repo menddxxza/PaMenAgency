@@ -6,7 +6,7 @@ export default function Privacidad() {
     <LegalPage
       title="Política de privacidad"
       description="Qué datos personales trata PaMenAgency, con qué finalidad, durante cuánto tiempo y qué derechos puedes ejercer."
-      path="/legal/privacidad" updated="26 de diciembre de 2026"
+      path="/legal/privacidad" updated="27 de diciembre de 2026"
     >
       <h2>1. Responsable del tratamiento</h2>
       <ul>
@@ -49,6 +49,14 @@ export default function Privacidad() {
           presupuestos, fotos y notas de voz, y los datos de clientes o proveedores que incluyan.
         </li>
         <li>
+          En el Asistente, un registro de uso: las preguntas de cada persona y qué documentos abre,
+          descarga o recibe en una respuesta. Lo ve la administración de su empresa.
+        </li>
+        <li>
+          En Incidencias, el parte de trabajo puede incluir fotos y el nombre y la firma de quien lo
+          recibe.
+        </li>
+        <li>
           Datos del plan contratado. El pago se hace en la página de Stripe: los datos de la tarjeta
           no pasan por nuestros servidores.
         </li>
@@ -59,6 +67,12 @@ export default function Privacidad() {
       </ul>
       <p>
         Si subes documentos con datos de otras personas, debes estar legitimado para hacerlo.
+      </p>
+      <p>
+        De los datos de la cuenta y del plan responde {site.name}. De los datos personales que cada
+        empresa mete en las herramientas —de sus clientes, proveedores o trabajadores— responde esa
+        empresa; {site.name} los trata solo por encargo suyo, como se explica en los términos y
+        condiciones. Si una empresa usa las herramientas con tus datos, dirígete primero a ella.
       </p>
 
       <h3>Lo que no recogemos</h3>
@@ -102,6 +116,10 @@ export default function Privacidad() {
         Los datos de las herramientas se conservan mientras tengas la cuenta. Puedes descargarlos y
         borrar la cuenta con todo su contenido desde la propia herramienta, cuando quieras.
       </p>
+      <p>
+        En el Asistente, el registro de quién consulta cada documento se borra solo al cabo de un año.
+        Las preguntas se guardan mientras exista la cuenta de quien las hizo.
+      </p>
 
       <h2>5. Destinatarios</h2>
       <p>
@@ -122,8 +140,9 @@ export default function Privacidad() {
       <p>
         Si alguno de los proveedores anteriores trata datos fuera del Espacio Económico Europeo, la
         transferencia se ampara en una decisión de adecuación o en las cláusulas contractuales tipo
-        aprobadas por la Comisión Europea. El detalle se indicará aquí una vez confirmados los
-        proveedores.
+        aprobadas por la Comisión Europea. Vercel, Google, Neon, Groq y Stripe son empresas
+        estadounidenses o pertenecen a grupos con matriz en Estados Unidos, así que puede haber
+        tratamientos en ese país.
       </p>
 
       <h2>7. Tus derechos</h2>

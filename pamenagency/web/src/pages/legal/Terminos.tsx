@@ -6,7 +6,7 @@ export default function Terminos() {
     <LegalPage
       title="Términos y condiciones"
       description="Condiciones de uso del sitio web de PaMenAgency, de sus herramientas y del formulario de contacto."
-      path="/legal/terminos" updated="26 de diciembre de 2026"
+      path="/legal/terminos" updated="27 de diciembre de 2026"
     >
       <h2>1. Ámbito</h2>
       <p>
@@ -78,27 +78,64 @@ export default function Terminos() {
         puede descargar todo y borrar la cuenta desde la propia herramienta.
       </p>
 
-      <h2>7. Propiedad intelectual</h2>
+      <h2>7. Datos personales que metes en las herramientas</h2>
+      <p>
+        Cuando una empresa usa las herramientas con datos de sus clientes, proveedores o trabajadores,
+        esa empresa es la responsable de esos datos y {site.name} es la encargada del tratamiento. Este
+        apartado es el contrato de encargo que exige el artículo 28 del Reglamento General de
+        Protección de Datos y dura mientras exista la cuenta.
+      </p>
+      <p>
+        El encargo consiste en guardar, leer, ordenar y mostrar lo que la empresa sube, para que
+        funcione la herramienta. Los datos son los que contengan sus facturas, documentos, preguntas,
+        incidencias, presupuestos, fotos, firmas y notas de voz. No están pensadas para datos de salud
+        ni otras categorías especiales: no los subas.
+      </p>
+      <p>{site.name} se compromete a:</p>
+      <ul>
+        <li>Tratar esos datos solo para prestar el servicio y según las instrucciones de la empresa.</li>
+        <li>Mantener la confidencialidad y aplicar medidas de seguridad adecuadas al riesgo.</li>
+        <li>
+          Usar solo los proveedores que indica la política de privacidad, con las mismas obligaciones, y
+          avisar de los cambios para que la empresa pueda oponerse.
+        </li>
+        <li>
+          Ayudar a la empresa a atender los derechos de las personas y avisarla sin dilación indebida si
+          hay una violación de seguridad que afecte a sus datos.
+        </li>
+        <li>Facilitarle la información necesaria para demostrar que todo esto se cumple.</li>
+        <li>
+          Permitirle descargar sus datos y borrarlos con la cuenta, salvo lo que la ley obligue a
+          conservar.
+        </li>
+      </ul>
+      <p>
+        La empresa se compromete a tener base legal para los datos que sube y a informar a las personas
+        afectadas. En el Asistente, la administración puede ver qué pregunta cada persona y qué
+        documentos consulta: la empresa debe contárselo a su equipo antes de empezar a usarlo.
+      </p>
+
+      <h2>8. Propiedad intelectual</h2>
       <p>
         Los contenidos del sitio están protegidos conforme se detalla en el aviso legal. Se permite
         la cita con indicación de la fuente; no se autoriza su explotación comercial sin permiso
         previo por escrito.
       </p>
 
-      <h2>8. Enlaces</h2>
+      <h2>9. Enlaces</h2>
       <p>
         El sitio puede contener enlaces a recursos externos. {site.name} no controla esos recursos
         ni responde de sus contenidos, disponibilidad o políticas.
       </p>
 
-      <h2>9. Disponibilidad y modificaciones</h2>
+      <h2>10. Disponibilidad y modificaciones</h2>
       <p>
         {site.name} puede modificar, suspender o retirar total o parcialmente los contenidos del
         sitio, así como estos términos, sin necesidad de aviso previo. La versión aplicable es la
         publicada en el momento del acceso.
       </p>
 
-      <h2>10. Ley aplicable</h2>
+      <h2>11. Ley aplicable</h2>
       <p>
         Estos términos se rigen por la legislación española. Para cualquier controversia, las
         partes se someten a los juzgados y tribunales que correspondan conforme a la normativa

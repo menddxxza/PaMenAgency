@@ -6,12 +6,12 @@ export default function TratamientoDatos() {
     <LegalPage
       title="Política de tratamiento de datos"
       description="Detalle de las actividades de tratamiento de datos personales realizadas a través del sitio web de PaMenAgency."
-      path="/legal/tratamiento-de-datos"
+      path="/legal/tratamiento-de-datos" updated="27 de diciembre de 2026"
     >
       <h2>1. Objeto de este documento</h2>
       <p>
         Este documento amplía la política de privacidad y describe, actividad por actividad, qué
-        datos se tratan a través del sitio web, con qué base jurídica y durante cuánto tiempo. Es
+        datos se tratan a través del sitio web y de las herramientas, con qué base jurídica y durante cuánto tiempo. Es
         el detalle operativo de lo que allí se resume.
       </p>
 
@@ -66,11 +66,44 @@ export default function TratamientoDatos() {
         parte del responsable en esta funcionalidad.
       </p>
 
+      <h3>2.4 Cuentas y planes de las herramientas</h3>
+      <ul>
+        <li>
+          <strong>Datos:</strong> nombre, empresa, correo electrónico, huella de la contraseña y plan
+          contratado. Los datos de la tarjeta los trata Stripe.
+        </li>
+        <li>
+          <strong>Finalidad y base jurídica:</strong> prestar y cobrar el servicio, en ejecución del
+          contrato.
+        </li>
+        <li>
+          <strong>Conservación:</strong> mientras exista la cuenta y, después, lo que obligue la ley
+          para los datos de facturación. Las demos sin registro se borran en menos de 48 horas.
+        </li>
+      </ul>
+
+      <h3>2.5 Contenido que las empresas meten en las herramientas</h3>
+      <ul>
+        <li>
+          <strong>Quién responde:</strong> cada empresa es la responsable; {site.name} actúa como
+          encargada, según el apartado 7 de los términos y condiciones.
+        </li>
+        <li>
+          <strong>Registro de consultas del Asistente:</strong> qué persona abre, descarga o recibe en
+          una respuesta cada documento. Sirve para controlar el acceso a la documentación, solo lo ve
+          la administración de la empresa y se borra al cabo de un año.
+        </li>
+        <li>
+          <strong>Conservación del resto:</strong> hasta que la empresa lo borre o borre su cuenta.
+        </li>
+      </ul>
+
       <h2>3. Encargados del tratamiento</h2>
       <p>
         Los proveedores que acceden a datos personales por cuenta del responsable lo hacen bajo
         contrato conforme al artículo 28 del RGPD. Relación de encargados: Vercel Inc. (alojamiento
-        web) y Google LLC (Gmail, correo electrónico).
+        web) y Google LLC (Gmail, correo electrónico). En las herramientas, además, Neon (base de
+        datos) y Groq (inteligencia artificial). Stripe gestiona los pagos.
       </p>
 
       <h2>4. Medidas de seguridad</h2>
