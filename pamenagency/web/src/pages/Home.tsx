@@ -52,9 +52,9 @@ const PASOS = [
   },
 ]
 
-const WA_CITAS = 'Hola, Pablo. Vengo de la web de PaMenAgency: me interesa la oferta para negocios con citas (recordatorios por WhatsApp, confirmaciones y huecos).'
-const WA_PAPELEO = 'Hola, Pablo. Vengo de la web de PaMenAgency: me interesa la oferta de facturas, presupuestos y documentos.'
-const WA_CASO = 'Hola, Pablo. Vengo de la web de PaMenAgency y quiero hablar del mantenimiento de una automatización.'
+const WA_CITAS = 'Hola, Pablo. Vengo de la web de PamenAgency: me interesa la oferta para negocios con citas (recordatorios por WhatsApp, confirmaciones y huecos).'
+const WA_PAPELEO = 'Hola, Pablo. Vengo de la web de PamenAgency: me interesa la oferta de facturas, presupuestos y documentos.'
+const WA_CASO = 'Hola, Pablo. Vengo de la web de PamenAgency y quiero hablar del mantenimiento de una automatización.'
 
 /** Datos estructurados de negocio local (Jerez) para la portada. */
 const negocioLocalJsonLd = {
@@ -135,7 +135,7 @@ export default function Home() {
         </picture>
         <div className="pp-wrap pp-hero__texto">
           <Antetitulo centro>
-            <span className="pp-rise">PaMenAgency · Jerez de la Frontera</span>
+            <span className="pp-rise">PamenAgency · Jerez de la Frontera</span>
           </Antetitulo>
           <h1 id="pp-titulo" className="pp-rise pp-d1">
             Automatizamos las tareas que te quitan <em>tiempo</em>.
@@ -162,7 +162,7 @@ export default function Home() {
               src="/pami/hero-escena.webp"
               width={1600}
               height={900}
-              alt="Pami, la mascota de PaMenAgency, en varias poses trabajando alrededor de una mesa sobre seda burdeos"
+              alt="Pami, la mascota de PamenAgency, en varias poses trabajando alrededor de una mesa sobre seda burdeos"
               {...{ fetchpriority: 'high' }}
             />
           </picture>
@@ -472,7 +472,7 @@ export default function Home() {
           <figure className="pp-retrato pm-reveal">
             <span className="pp-retrato__disco" aria-hidden="true" />
             <img src={founder.recorte} width={1500} height={2000} loading="lazy" decoding="async"
-              alt={`${founder.nombre}, fundador de PaMenAgency`} />
+              alt={`${founder.nombre}, fundador de PamenAgency`} />
           </figure>
           <div className="pm-reveal">
             <Antetitulo>Sobre mí</Antetitulo>
@@ -480,7 +480,7 @@ export default function Home() {
               Hola, soy <em>Pablo</em>.
             </h2>
             <p className="pp-cuerpo">
-              Fundé PaMenAgency en Jerez de la Frontera para ayudar a negocios como el tuyo a dejar de perder horas en
+              Fundé PamenAgency en Jerez de la Frontera para ayudar a negocios como el tuyo a dejar de perder horas en
               tareas repetitivas. Pami es mi mini yo: él presenta, yo monto los sistemas.
             </p>
             <blockquote className="pp-cita">«Hablas conmigo, no con un departamento.»</blockquote>
@@ -506,7 +506,7 @@ export default function Home() {
             <div className="pp-firma">
               <div>
                 <p className="pp-firma__nombre">{founder.nombre}</p>
-                <p className="pp-firma__cargo">Fundador de PaMenAgency</p>
+                <p className="pp-firma__cargo">Fundador de PamenAgency</p>
                 <Link to="/nosotros" className="pp-enlace pp-enlace--burdeos">
                   Conocer la agencia <Flecha />
                 </Link>

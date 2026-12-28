@@ -1,8 +1,8 @@
-# PaMenAgency
+# PamenAgency
 
 > Consultora de inteligencia artificial, automatización de procesos e integración de sistemas para empresas en España. Sin humo, sin vender lo que no se necesita: la IA no sustituye tu capacidad, la multiplica con criterio.
 
-PaMenAgency (también escrito PAMEN AGENCY) es una agencia española de consultoría, automatización, integración y formación en Inteligencia Artificial. Contacto: soporte.atiende@gmail.com.
+PamenAgency (también escrito PAMEN AGENCY) es una agencia española de consultoría, automatización, integración y formación en Inteligencia Artificial. Contacto: soporte.atiende@gmail.com.
 
 ## Servicios
 

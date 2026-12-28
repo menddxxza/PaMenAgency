@@ -6,7 +6,7 @@ export default function Cookies() {
   return (
     <LegalPage
       title="Política de cookies"
-      description="Qué cookies y almacenamiento local utiliza la web de PaMenAgency, para qué sirven y cómo cambiar tu elección en cualquier momento."
+      description="Qué cookies y almacenamiento local utiliza la web de PamenAgency, para qué sirven y cómo cambiar tu elección en cualquier momento."
       path="/legal/cookies"
     >
       <h2>1. Qué son las cookies</h2>

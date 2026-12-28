@@ -43,13 +43,13 @@ export const blackFriday = {
   ],
 
   bases: [
-    'Organiza PaMenAgency (ver el aviso legal para los datos del titular).',
+    'Organiza PamenAgency (ver el aviso legal para los datos del titular).',
     'Pueden apuntarse empresas y autónomos con actividad en España, hasta el lunes 30 de noviembre de 2026 a las 23:59 (hora peninsular).',
-    'No es un sorteo: PaMenAgency elige las 10 empresas según lo bien que encaje su caso, con los criterios de esta página.',
+    'No es un sorteo: PamenAgency elige las 10 empresas según lo bien que encaje su caso, con los criterios de esta página.',
     'El regalo es un diagnóstico de 30 minutos y una herramienta a medida que automatiza un proceso sencillo y bien delimitado (lo que en la web aparece como «desde 200 €»).',
     'Si el proceso necesita una herramienta o suscripción de pago de terceros, su coste no está incluido; te lo diremos antes de empezar y puedes renunciar sin coste.',
     'Las herramientas se hacen entre diciembre de 2026 y enero de 2027, por orden de selección. El mantenimiento posterior no está incluido (es opcional).',
-    'A cambio, la empresa autoriza a PaMenAgency a contar el caso y a publicar su opinión, con o sin su nombre, a su elección. No hay obligación de contratar nada.',
+    'A cambio, la empresa autoriza a PamenAgency a contar el caso y a publicar su opinión, con o sin su nombre, a su elección. No hay obligación de contratar nada.',
     'Todas las empresas que se apunten, elegidas o no, pueden pedir el diagnóstico gratuito de 30 minutos.',
     'Los datos del formulario se usan solo para gestionar esta campaña y contactar contigo, según la política de privacidad.',
   ],

@@ -45,7 +45,7 @@ export default function Servicios() {
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'Servicios de PaMenAgency',
+        name: 'Servicios de PamenAgency',
         itemListElement: services.map((s, i) => ({
           '@type': 'ListItem',
           position: i + 1,

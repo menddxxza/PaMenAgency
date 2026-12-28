@@ -1,6 +1,6 @@
-# PaMenAgency — web oficial
+# PamenAgency — web oficial
 
-Experiencia digital completa de PaMenAgency: agencia de Inteligencia Artificial
+Experiencia digital completa de PamenAgency: agencia de Inteligencia Artificial
 y centro de conocimiento. React + TypeScript + Vite, sin framework de UI ni
 dependencias de estilo: el sistema de diseño es propio.
 

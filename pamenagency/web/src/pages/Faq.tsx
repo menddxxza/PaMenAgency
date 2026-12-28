@@ -19,7 +19,7 @@ export default function Faq() {
   useSeo({
     title: 'Preguntas frecuentes',
     description:
-      'Qué hace PaMenAgency, con quién trabaja, qué herramientas usa, qué pasa con tus datos, cuánto cuesta y cuánto tarda una implementación de IA.',
+      'Qué hace PamenAgency, con quién trabaja, qué herramientas usa, qué pasa con tus datos, cuánto cuesta y cuánto tarda una implementación de IA.',
     path: '/faq',
     jsonLd: [
       breadcrumbJsonLd([

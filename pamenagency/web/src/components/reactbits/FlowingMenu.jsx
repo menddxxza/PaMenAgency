@@ -2,7 +2,7 @@
    Copia de la fuente oficial con tres cambios: sin la directiva 'use client'
    (sólo tiene sentido en Next.js), el bucle de animación se reinicia al
    desmontarse y cada fila admite un `icon` en la columna del índice (ver
-   "PaMenAgency:" más abajo). */
+   "PamenAgency:" más abajo). */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -491,7 +491,7 @@ function FlowingMenu({
     const loop = engine.current;
     return () => {
       cancelAnimationFrame(loop.raf);
-      // PaMenAgency: sin esto, al volver a montarse (React StrictMode lo hace
+      // PamenAgency: sin esto, al volver a montarse (React StrictMode lo hace
       // en desarrollo) el bucle se cree en marcha y la franja no se mueve.
       loop.raf = 0;
     };
@@ -564,7 +564,7 @@ function FlowingMenu({
           const content = (
             <>
               <span className={INDEX} data-intro-fade="" aria-hidden="true">
-                {/* PaMenAgency: símbolo propio de la fila, si lo hay, en lugar del número. */}
+                {/* PamenAgency: símbolo propio de la fila, si lo hay, en lugar del número. */}
                 {item.icon ?? (showIndex ? String(index + 1).padStart(2, '0') : null)}
               </span>
               <span className={LABEL}>

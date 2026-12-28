@@ -204,7 +204,7 @@ export function ContactForm() {
             <Link to="/legal/privacidad" className="pm-link" style={{ display: 'inline' }}>
               política de privacidad
             </Link>
-            . Responsable: {site.titular.nombre} (PaMenAgency). Usaré estos datos solo para responderte;
+            . Responsable: {site.titular.nombre} (PamenAgency). Usaré estos datos solo para responderte;
             no se ceden a terceros.
           </span>
         </label>

@@ -15,7 +15,7 @@ export default function PreferenciasCookies() {
   return (
     <LegalPage
       title="Preferencias de cookies"
-      description="Consulta y modifica en cualquier momento qué categorías de cookies has aceptado en la web de PaMenAgency."
+      description="Consulta y modifica en cualquier momento qué categorías de cookies has aceptado en la web de PamenAgency."
       path="/legal/preferencias-cookies"
     >
       <h2>Tu elección actual</h2>

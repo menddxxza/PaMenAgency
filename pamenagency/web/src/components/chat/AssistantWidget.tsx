@@ -5,7 +5,7 @@ import { site } from '@/content/site'
 type ChatMessage = { role: 'user' | 'assistant'; content: string }
 
 const GREETING =
-  '¡Hola! Soy Pami, el asistente de IA de PaMenAgency. Puedo contarte qué hacemos, ayudarte a elegir un servicio o resolver dudas sobre inteligencia artificial. Soy un sistema automático y puedo equivocarme: para algo importante, mejor escribe a Pablo directamente.'
+  '¡Hola! Soy Pami, el asistente de IA de PamenAgency. Puedo contarte qué hacemos, ayudarte a elegir un servicio o resolver dudas sobre inteligencia artificial. Soy un sistema automático y puedo equivocarme: para algo importante, mejor escribe a Pablo directamente.'
 
 /** Cara de Pami, la mascota de la agencia, que pone cara al asistente. */
 const PAMI_AVATAR = '/pami/pami-avatar.webp'
@@ -140,13 +140,13 @@ export function AssistantWidget() {
           ref={panelRef}
           role="dialog"
           aria-modal="false"
-          aria-label="Pami, el asistente de IA de PaMenAgency"
+          aria-label="Pami, el asistente de IA de PamenAgency"
         >
           <header className="pm-assistant__header">
             <div className="pm-row" style={{ gap: '0.5rem' }}>
               <img className="pm-assistant__avatar pm-assistant__avatar--pami" src={PAMI_AVATAR} alt="" width={40} height={40} />
               <div>
-                <p className="pm-assistant__title">Pami · Asistente de PaMenAgency</p>
+                <p className="pm-assistant__title">Pami · Asistente de PamenAgency</p>
                 <p className="pm-assistant__subtitle">
                   <span className="pm-badge pm-badge--gold" style={{ padding: '0.1rem 0.5rem' }}>
                     IA

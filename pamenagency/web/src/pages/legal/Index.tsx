@@ -15,7 +15,7 @@ const documentos = [
 export default function LegalIndex() {
   useSeo({
     title: 'Información legal',
-    description: 'Aviso legal, privacidad, cookies, términos y tratamiento de datos de PaMenAgency.',
+    description: 'Aviso legal, privacidad, cookies, términos y tratamiento de datos de PamenAgency.',
     path: '/legal',
     noindex: true,
   })

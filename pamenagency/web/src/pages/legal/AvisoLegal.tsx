@@ -5,7 +5,7 @@ export default function AvisoLegal() {
   return (
     <LegalPage
       title="Aviso legal"
-      description="Información general y datos identificativos del titular del sitio web de PaMenAgency."
+      description="Información general y datos identificativos del titular del sitio web de PamenAgency."
       path="/legal/aviso-legal"
     >
       <h2>1. Datos identificativos</h2>

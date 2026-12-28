@@ -14,7 +14,7 @@ export default function Metodologia() {
   useSeo({
     title: 'Cómo trabajamos',
     description:
-      'Descubrir, analizar, diseñar, implementar, optimizar y escalar. Las fases con las que PaMenAgency aborda cualquier proyecto de IA, con lo que se entrega en cada una.',
+      'Descubrir, analizar, diseñar, implementar, optimizar y escalar. Las fases con las que PamenAgency aborda cualquier proyecto de IA, con lo que se entrega en cada una.',
     path: '/metodologia',
     jsonLd: breadcrumbJsonLd([
       { name: 'Inicio', path: '/' },

@@ -1,5 +1,5 @@
 /**
- * Reseñas reales del perfil de Google de PaMenAgency, copiadas tal cual de la
+ * Reseñas reales del perfil de Google de PamenAgency, copiadas tal cual de la
  * ficha (comprobado el 20 de diciembre de 2026). No se inventan ni se retocan:
  * si cambian en Google, se actualizan aquí, también la nota y el total.
  * Autor y texto tal como aparecen en la ficha. Una reseña puede no tener texto

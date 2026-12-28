@@ -104,7 +104,7 @@ export const iaPymes: KnowledgeDoc = {
         {
           type: 'callout',
           label: 'Si quieres empezar con algo ya hecho',
-          text: 'Las herramientas de PaMenAgency (facturas, presupuestos, incidencias y asistente) se usan desde el navegador, sin instalar nada y sin permanencia: un punto de partida más rápido que empezar desde cero.',
+          text: 'Las herramientas de PamenAgency (facturas, presupuestos, incidencias y asistente) se usan desde el navegador, sin instalar nada y sin permanencia: un punto de partida más rápido que empezar desde cero.',
         },
       ],
     },

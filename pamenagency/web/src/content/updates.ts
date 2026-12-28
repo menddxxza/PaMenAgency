@@ -31,7 +31,7 @@ export const updates: Update[] = [
   },
   {
     fecha: '2026-09-17',
-    titulo: 'Quién hay detrás de PaMenAgency',
+    titulo: 'Quién hay detrás de PamenAgency',
     texto:
       'Añadimos una sección con quién lleva la agencia, su experiencia y su formación. Preferimos que sepas con quién hablas antes de escribirnos.',
     to: '/nosotros',

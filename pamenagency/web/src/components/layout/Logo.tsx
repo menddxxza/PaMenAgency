@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { site } from '@/content/site'
 
 /**
- * Logotipo de PaMenAgency.
+ * Logotipo de PamenAgency.
  *
  * Logo definitivo en uso: `public/logo.jpg`, recortado al círculo (sin el
  * margen negro sobrante del archivo original) y reutilizado también como

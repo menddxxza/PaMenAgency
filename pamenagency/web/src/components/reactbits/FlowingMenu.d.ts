@@ -7,7 +7,7 @@ export type FlowingMenuItem = {
   image?: string
   marquee?: string
   meta?: string
-  /** PaMenAgency: elemento decorativo en la columna del índice. */
+  /** PamenAgency: elemento decorativo en la columna del índice. */
   icon?: ReactNode
 }
 

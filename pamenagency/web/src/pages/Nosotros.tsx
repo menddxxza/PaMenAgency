@@ -37,7 +37,7 @@ export default function Nosotros() {
   useSeo({
     title: 'Quiénes somos',
     description:
-      'Quién hay detrás de PaMenAgency: Pablo Mendoza, en Jerez. Dos años en el sector, más de 4 formaciones en IA y un objetivo: que la IA te ahorre horas cada semana.',
+      'Quién hay detrás de PamenAgency: Pablo Mendoza, en Jerez. Dos años en el sector, más de 4 formaciones en IA y un objetivo: que la IA te ahorre horas cada semana.',
     path: '/nosotros',
     jsonLd: [
       organizationJsonLd,
@@ -75,7 +75,7 @@ export default function Nosotros() {
             <h2 className="pt-h2">
               Soy <em>{founder.nombre}</em>.
             </h2>
-            <p className="pt-text">Fundador de PaMenAgency. Ayudo a pymes y autónomos a ahorrar tiempo con IA.</p>
+            <p className="pt-text">Fundador de PamenAgency. Ayudo a pymes y autónomos a ahorrar tiempo con IA.</p>
             <dl className="pt-datos">
               <div>
                 <dt>{founder.anosExperiencia} años</dt>

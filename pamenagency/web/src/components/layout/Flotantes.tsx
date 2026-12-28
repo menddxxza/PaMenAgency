@@ -10,7 +10,7 @@ export function WhatsAppFlotante() {
       href={enlaceWhatsApp()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Hablar por WhatsApp con PaMenAgency (se abre en una pestaña nueva)"
+      aria-label="Hablar por WhatsApp con PamenAgency (se abre en una pestaña nueva)"
     >
       <IconoWhatsApp size={26} />
     </a>

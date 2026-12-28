@@ -9,7 +9,7 @@ export default function Referidos() {
   useSeo({
     title: 'Programa de referidos',
     description:
-      'Recomienda PaMenAgency y consigue un descuento en tu próximo servicio cuando la persona que refieras contrate.',
+      'Recomienda PamenAgency y consigue un descuento en tu próximo servicio cuando la persona que refieras contrate.',
     path: '/referidos',
     jsonLd: breadcrumbJsonLd([
       { name: 'Inicio', path: '/' },

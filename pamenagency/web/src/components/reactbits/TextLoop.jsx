@@ -1,7 +1,7 @@
 /* React Bits (reactbits.dev) · TextLoop · licencia MIT + Commons Clause.
    Copia de la fuente oficial con dos cambios: sin la directiva 'use client'
    (sólo tiene sentido en Next.js) y las repeticiones se redondean hacia
-   abajo para que el texto nunca se comprima (ver "PaMenAgency:"). */
+   abajo para que el texto nunca se comprima (ver "PamenAgency:"). */
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
@@ -212,7 +212,7 @@ const TextLoop = ({
       }
       if (!length) return;
 
-      // PaMenAgency: hacia abajo, no al más cercano. textLength encaja las
+      // PamenAgency: hacia abajo, no al más cercano. textLength encaja las
       // repeticiones en la curva; redondeando al más cercano a veces sobra
       // texto y se comprime hasta pegar las palabras (sobre todo en iPhone,
       // donde la medida no cuenta igual el espaciado). Así sólo se ensancha.
@@ -232,7 +232,7 @@ const TextLoop = ({
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(measure).catch(() => {});
     }
-    // PaMenAgency: en Safari de iPhone la primera medida puede hacerse con la
+    // PamenAgency: en Safari de iPhone la primera medida puede hacerse con la
     // letra provisional (más estrecha) y fonts.ready llega antes de que se use
     // la definitiva; se vuelve a medir un poco después y al cargar cada fuente.
     const timers = [400, 1200, 2500].map(ms => setTimeout(measure, ms));

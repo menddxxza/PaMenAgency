@@ -1,5 +1,5 @@
 /**
- * Herramientas de pago de PaMenAgency: aplicaciones listas para usar que viven
+ * Herramientas de pago de PamenAgency: aplicaciones listas para usar que viven
  * dentro de la web (pamenagency.com/<ruta>). Precios al mes decididos por Pablo
  * (noviembre de 2026); anual y pack, en diciembre de 2026. Sin IVA.
  */

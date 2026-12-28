@@ -1,7 +1,7 @@
 import type { Caso } from '@/content/cases'
 
 /**
- * PDF descargable de un caso de ejemplo, con la marca de PaMenAgency.
+ * PDF descargable de un caso de ejemplo, con la marca de PamenAgency.
  *
  * `jsPDF` se importa de forma diferida (`import()`), así que su peso no
  * entra en el bundle principal: sólo se descarga si alguien pulsa el botón.
@@ -114,7 +114,7 @@ export async function descargarCasoPdf(caso: Caso) {
   doc.setFontSize(8)
   doc.setTextColor(...gris)
   doc.text(
-    'Caso ilustrativo construido sobre situaciones habituales del sector, no un cliente real. PaMenAgency · pamenagency.com',
+    'Caso ilustrativo construido sobre situaciones habituales del sector, no un cliente real. PamenAgency · pamenagency.com',
     margen,
     pieY,
   )

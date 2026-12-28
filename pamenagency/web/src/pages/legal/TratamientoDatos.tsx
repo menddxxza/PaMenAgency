@@ -5,7 +5,7 @@ export default function TratamientoDatos() {
   return (
     <LegalPage
       title="Política de tratamiento de datos"
-      description="Detalle de las actividades de tratamiento de datos personales realizadas a través del sitio web de PaMenAgency."
+      description="Detalle de las actividades de tratamiento de datos personales realizadas a través del sitio web de PamenAgency."
       path="/legal/tratamiento-de-datos" updated="27 de diciembre de 2026"
     >
       <h2>1. Objeto de este documento</h2>

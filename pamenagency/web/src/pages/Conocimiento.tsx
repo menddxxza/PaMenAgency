@@ -25,7 +25,7 @@ export default function Conocimiento() {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'Centro de conocimiento de PaMenAgency',
+        name: 'Centro de conocimiento de PamenAgency',
         url: `${site.url}/conocimiento`,
         hasPart: docs.map((d) => ({
           '@type': 'Article',

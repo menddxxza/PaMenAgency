@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Web oficial de PaMenAgency",
+  "description": "Web oficial de PamenAgency",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/generate-sitemap.mjs",

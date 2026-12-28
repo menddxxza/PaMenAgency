@@ -1,4 +1,4 @@
-# PaMenAgency — Estrategia
+# PamenAgency — Estrategia
 
 > Documento de decisiones, no de opciones. Fecha: 4 de agosto de 2026.
 > Creamos · Conectamos · Impulsamos
@@ -12,7 +12,7 @@ venden "chatbots de WhatsApp para PYMEs" a 49-99 €/mes, todas revendiendo la A
 OpenAI, todas compitiendo por precio, todas intercambiables.
 
 Monta **una empresa de producto con una cuña de entrada legal**, y usa la marca
-PaMenAgency como paraguas. La cuña existe desde hace exactamente dos días y tiene fecha
+PamenAgency como paraguas. La cuña existe desde hace exactamente dos días y tiene fecha
 de caducidad: el que llegue primero se la queda.
 
 Las tres decisiones:
@@ -260,12 +260,12 @@ elegante de no avanzar en ninguno.
 
 ---
 
-## 8. La marca: qué es PaMenAgency
+## 8. La marca: qué es PamenAgency
 
 La arquitectura, para que no confundas al cliente:
 
 ```
-PaMenAgency  ← la casa. Vende, factura, firma. Es la marca profesional
+PamenAgency  ← la casa. Vende, factura, firma. Es la marca profesional
    │
    ├── Atiende      → el producto SaaS (atiendeapp.es)
    ├── Agente Dental → la oferta vertical, sobre Atiende. LA PRIORIDAD
@@ -276,7 +276,7 @@ Sobre el logo y la identidad: el logo que tienes (monograma PM dorado sobre negr
 bien y transmite lo que necesitas. **Un aviso**: negro y dorado es el código visual de
 lujo y de "consultoría premium", pero también es el código visual de los infoproductores
 de "libertad financiera". En sanidad genera desconfianza. Recomendación concreta: mantén
-el dorado para PaMenAgency (la casa, el contrato, la factura) y usa una identidad más
+el dorado para PamenAgency (la casa, el contrato, la factura) y usa una identidad más
 sobria y clínica —blanco, azul, mucho espacio— para todo lo que vea un dentista. Vende
 más parecerse a un proveedor médico serio que a una agencia con éxito.
 

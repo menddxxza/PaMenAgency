@@ -1,5 +1,5 @@
 /**
- * Quién hay detrás de PaMenAgency.
+ * Quién hay detrás de PamenAgency.
  *
  * Todo lo que aparece aquí tiene que poder comprobarse: los años los da
  * Pablo y las formaciones son las que tiene acreditadas (ver /nosotros,
@@ -12,7 +12,7 @@
  */
 export const founder = {
   nombre: 'Pablo Mendoza',
-  cargo: 'Fundador de PaMenAgency',
+  cargo: 'Fundador de PamenAgency',
   foto: '/pablo-mendoza.jpg',
   /** La misma foto sin fondo, sólo la persona (recortada con rembg/BiRefNet). */
   recorte: '/pablo-mendoza-recorte.webp',

@@ -9,7 +9,7 @@ export type FaqItem = {
 export const faqs: FaqItem[] = [
   {
     categoria: 'General',
-    q: '¿Qué hace exactamente PaMenAgency?',
+    q: '¿Qué hace exactamente PamenAgency?',
     a: [
       'Ayudamos a personas, negocios y empresas a usar la Inteligencia Artificial con criterio: analizamos dónde puede aportar algo real, diseñamos e implementamos automatizaciones e integraciones, y formamos a quienes van a convivir con esos sistemas.',
       'También publicamos conocimiento abierto. Puedes leer nuestras guías, hacer el diagnóstico y aplicar lo que encuentres sin contratar nada.',

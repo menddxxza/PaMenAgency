@@ -2,12 +2,12 @@
 
 /** Datos identificativos y de contacto. */
 export const site = {
-  name: 'PaMenAgency',
+  name: 'PamenAgency',
   /** El nombre se compone en dos piezas para poder darle tratamiento visual. */
   wordmark: { first: 'PAMEN', second: 'AGENCY' },
   tagline: 'Automatizamos las tareas que te quitan tiempo.',
   description:
-    'PaMenAgency automatiza citas, mensajes, facturas y presupuestos para clínicas, asesorías, talleres y negocios de Jerez y de toda España. Diagnóstico gratuito de 30 minutos.',
+    'PamenAgency automatiza citas, mensajes, facturas y presupuestos para clínicas, asesorías, talleres y negocios de Jerez y de toda España. Diagnóstico gratuito de 30 minutos.',
   /** Dominio definitivo: se usa para canonical, OG y sitemap. */
   url: 'https://pamenagency.com',
   locale: 'es_ES',
@@ -42,7 +42,7 @@ export const site = {
 } as const
 
 /** Mensaje con el que se abre WhatsApp si el visitante no elige otro. */
-export const MENSAJE_WHATSAPP = 'Hola, Pablo. Vengo de la web de PaMenAgency y me gustaría saber qué podéis automatizar en mi negocio.'
+export const MENSAJE_WHATSAPP = 'Hola, Pablo. Vengo de la web de PamenAgency y me gustaría saber qué podéis automatizar en mi negocio.'
 
 /** Enlace wa.me con el mensaje ya escrito. */
 export function enlaceWhatsApp(mensaje: string = MENSAJE_WHATSAPP): string {
