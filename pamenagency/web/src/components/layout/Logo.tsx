@@ -41,7 +41,7 @@ function Mark({ size }: { size: number }) {
   }
 
   // Placeholder: monograma geométrico. Un rombo hueco con una barra interior,
-  // que evoca la P de PaMen sin pretender ser el logotipo definitivo.
+  // que evoca la P de Pamen sin pretender ser el logotipo definitivo.
   return (
     <svg
       width={size}
@@ -97,7 +97,7 @@ export function Logo({ variant = 'nav', size, asLink = true }: Props) {
             whiteSpace: 'nowrap',
           }}
         >
-          PaMen<em className="pm-wordmark__accent">Agency</em>
+          Pamen<em className="pm-wordmark__accent">Agency</em>
         </span>
       )}
     </span>

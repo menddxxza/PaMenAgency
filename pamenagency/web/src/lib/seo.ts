@@ -101,7 +101,7 @@ export const organizationJsonLd = {
   '@type': 'ProfessionalService',
   '@id': `${site.url}/#organization`,
   name: site.name,
-  alternateName: 'PaMen Agency',
+  alternateName: 'PAMEN AGENCY',
   description: site.description,
   url: site.url,
   email: site.email,
