@@ -36,7 +36,7 @@ function Contenido({ h }: { h: Herramienta }) {
         description: h.descripcion,
         thumbnailUrl: `${site.url}${portada}`,
         contentUrl: `${site.url}${video}`,
-        uploadDate: '2026-12-26T12:00:00+01:00',
+        uploadDate: h.video.publicado ?? '2026-12-26T12:00:00+01:00',
         duration: `PT${h.video.segundos}S`,
       },
     ],
@@ -51,18 +51,33 @@ function Contenido({ h }: { h: Herramienta }) {
 
       <Bloque>
         <div className={`pt-herr-como${h.video.horizontal ? ' pt-herr-como--ancho' : ''}`}>
-          <video
-            className="pt-herr-video pm-reveal"
-            controls
-            playsInline
-            preload="none"
-            poster={portada}
-            width={h.video.horizontal ? 1280 : 720}
-            height={h.video.horizontal ? 720 : 1280}
-            aria-label={`Vídeo: ${h.nombre}, ${h.video.segundos} segundos`}
-          >
-            <source src={video} type="video/mp4" />
-          </video>
+          <div>
+            <video
+              className="pt-herr-video pm-reveal"
+              controls
+              playsInline
+              preload="none"
+              poster={portada}
+              width={h.video.horizontal ? 1280 : 720}
+              height={h.video.horizontal ? 720 : 1280}
+              aria-label={`Vídeo: ${h.nombre}, ${h.video.segundos} segundos`}
+            >
+              <source src={video} type="video/mp4" />
+            </video>
+            {h.video.musica && (
+              <p className="pt-herr-credito">
+                Música:{' '}
+                <a href={h.video.musica.enlace} target="_blank" rel="noopener noreferrer">
+                  «{h.video.musica.titulo}»
+                </a>
+                , de {h.video.musica.autor} (
+                <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener noreferrer">
+                  CC BY 3.0
+                </a>
+                ). Editada para el vídeo.
+              </p>
+            )}
+          </div>
           <div>
             <div className="pm-reveal">
               <Antetitulo>Cómo funciona</Antetitulo>

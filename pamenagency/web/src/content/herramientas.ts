@@ -26,7 +26,7 @@ export type Herramienta = {
   descripcion: string
   puntos: string[]
   /** Página propia (/herramientas/<slug>): vídeo en public/videos/<slug>.mp4, tres pasos y lo que se ve dentro. */
-  video: { segundos: number; horizontal?: boolean }
+  video: { segundos: number; horizontal?: boolean; publicado?: string; musica?: { titulo: string; autor: string; enlace: string } }
   pasos: [string, string][]
   ver: { titulo: [string, string, string]; texto: string; puntos: string[] }
   prueba: string
@@ -50,7 +50,12 @@ export const facturas: Herramienta = {
     'Revisas solo lo que no cuadra',
     'Exporta a Excel para tu gestoría',
   ],
-  video: { segundos: 68, horizontal: true },
+  video: {
+    segundos: 76,
+    horizontal: true,
+    publicado: '2026-12-28T12:00:00+01:00',
+    musica: { titulo: 'Morning Light in My Kitchen', autor: 'Helen Langfort', enlace: 'https://www.jamendo.com/track/2327677' },
+  },
   pasos: [
     ['Sube la factura', 'PDF, escaneo o foto del móvil.'],
     ['La IA la lee y la comprueba', 'NIF, fechas, importes y si ya la tenías.'],
